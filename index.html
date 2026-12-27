@@ -1547,6 +1547,27 @@ Built with passion. Made for students.
       "Variation creates differences among individuals; when the environment changes, some individuals may possess traits that help them survive and reproduce, benefiting the species over generations. A particular individual does not need variation to survive. OR: Evolution is gradual heritable change in populations over generations. Homologous organs have the same basic structure/origin but different functions, indicating common ancestry; analogous organs perform similar functions but have different structures/origins, showing adaptation rather than close ancestry."
     ];
 
+    const science2026OrSolutionsB = [
+      "",
+      "",
+      "",
+      "Mendeleev arranged elements in increasing atomic mass and placed elements with similar chemical properties in the same groups. He left gaps for undiscovered elements and correctly predicted their properties; he also helped correct some atomic masses/placements.",
+      "",
+      "Lemon and tamarind contain acids that react with and dissolve the basic green coating of copper carbonate/oxide. Copper is relatively unreactive with hot water and resists corrosion; iron/steel can rust, so copper is preferred for hot-water tanks.",
+      "",
+      "The three 12 Ω resistors are connected in parallel. 1/R = 1/12 + 1/12 + 1/12 = 3/12, hence R = 4 Ω.",
+      "For a concave mirror f = −10 cm. Initially u = −15 cm gives v = −30 cm and m = −v/u = −2. After moving 5 cm closer, u = −10 cm (at the focus); reflected rays become parallel, image is at infinity and magnification has no finite value.",
+      "",
+      "",
+      "",
+      "In Amoeba, the nucleus divides repeatedly; then the cytoplasm divides around each nucleus to form several daughter amoebae. Label the parent Amoeba, dividing nucleus and daughter cells in the diagram.",
+      "Urine forms in nephrons: ultrafiltration occurs in the glomerulus, useful substances and much water are selectively reabsorbed, and additional wastes/ions are secreted into the tubule. The remaining fluid is urine.",
+      "Insulin enables body cells to take up glucose and lowers blood glucose. Some diabetic patients do not produce enough insulin, so injections help control blood sugar.",
+      "",
+      "",
+      "Evolution is heritable change in populations over generations. Homologous organs share basic structure and origin but may have different functions, indicating common ancestry. Analogous organs perform similar functions but have different structures and origins, reflecting adaptation."
+    ];
+
     function renderScience2026Paper() {
       const root = document.getElementById('pyq-paper-content');
       const sectionA = science2026A.map((q,i) => {
@@ -1558,7 +1579,7 @@ Built with passion. Made for students.
       }).join('');
       const sectionB = science2026B.map((q,i) => {
         const mainSol = `<button class="solution-toggle" onclick="togglePyqSolution('des-${i}')">Show solution</button><div id="solution-des-${i}" class="solution-body hidden">${science2026SolutionsB[i]}</div>`;
-        const orSol = q[2] ? `<div class="paper-or"><strong>OR</strong> — ${q[2]}${q[3] ? `<div class="paper-diagram">${scienceSvg[q[3]]}</div>` : ''}<button class="solution-toggle" onclick="togglePyqSolution('or-${i}')">Show OR solution</button><div id="solution-or-${i}" class="solution-body hidden">${science2026SolutionsB[i]}</div></div>` : '';
+        const orSol = q[2] ? `<div class="paper-or"><strong>OR</strong> — ${q[2]}${q[3] ? `<div class="paper-diagram">${scienceSvg[q[3]]}</div>` : ''}<button class="solution-toggle" onclick="togglePyqSolution('or-${i}')">Show OR solution</button><div id="solution-or-${i}" class="solution-body hidden">${science2026OrSolutionsB[i] || science2026SolutionsB[i]}</div></div>` : '';
         return `<article class="paper-q"><div class="paper-meta"><span>Q${i+46}</span><span>${q[1]}</span></div><div class="paper-stem">${q[0]}</div>${mainSol}${orSol}</article>`;
       }).join('');
       root.innerHTML = `<div class="pyq-paper space-y-3"><button onclick="closeScience2026Paper()" class="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-300"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to papers</button><header class="paper-head"><p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">SEBA / ASSEB • User-provided paper</p><h2 class="text-base font-extrabold mt-1">2026 General Science — Final Examination</h2><p class="text-xs mt-2">Subject Code: C3 (B26-GS) | Full Marks: 90 | Pass Marks: 27 | Time: 3 Hours | English Version</p></header><div class="paper-section">Section - A: Multiple Choice Questions (Q1–Q45, 1 Mark Each)</div>${sectionA}<div class="paper-section">Section - B: Descriptive Questions (Q46–Q63)</div>${sectionB}<p class="text-[10px] text-slate-500 dark:text-slate-400">Source: HTML supplied by the user. Explanations are study solutions; questions/options are reproduced as provided. Q32 and Q35 appear to have possible source-paper/option errors and are flagged in their explanations.</p></div>`;
