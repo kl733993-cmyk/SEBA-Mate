@@ -160,50 +160,9 @@
     .app-view-animate {
       animation: appViewIn 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
-
-    /* Splash Screen Logo Pulse & Smooth Fade Out */
-    @keyframes splashLogoPop {
-      0% { transform: scale(0.75); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    .splash-logo-pop {
-      animation: splashLogoPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .splash-hide {
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.45s ease-out;
-    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-200 select-none">
-
-  <!-- Opening Splash Screen with Logo & Progress Bar -->
-  <div id="splash-screen" class="fixed inset-0 z-[100] bg-slate-950 text-white flex flex-col items-center justify-center px-8">
-    <div class="splash-logo-pop flex flex-col items-center text-center">
-      <!-- HSLC Mate Custom SVG Logo -->
-      <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-indigo-500 via-violet-600 to-sky-500 flex items-center justify-center shadow-2xl shadow-indigo-500/30 mb-5 border border-white/15">
-        <i data-lucide="graduation-cap" class="w-10 h-10 text-white"></i>
-      </div>
-      <h1 class="text-3xl font-black tracking-tight bg-gradient-to-r from-white via-indigo-100 to-sky-200 bg-clip-text text-transparent">
-        HSLC Mate
-      </h1>
-      <p class="text-xs font-medium text-slate-400 mt-1.5 tracking-wide">
-        SEBA Class X • Smart Exam Companion
-      </p>
-
-      <!-- Opening Progress Bar -->
-      <div class="w-56 h-1.5 bg-slate-800 rounded-full overflow-hidden mt-8">
-        <div id="splash-progress-bar" class="h-full rounded-full gradient-bar-animated" style="width: 0%; transition: width 0.2s ease-out;"></div>
-      </div>
-      <span id="splash-status" class="text-[11px] font-semibold text-indigo-400 mt-2.5 tracking-wide">
-        Loading syllabus... 0%
-      </span>
-    </div>
-    <p class="absolute bottom-8 text-[10px] font-semibold text-slate-600 uppercase tracking-widest">
-      By Saidul Laskar
-    </p>
-  </div>
 
   <!-- Toast Container (Positioned above Bottom Navigation Bar) -->
   <div id="toast-container" style="bottom: calc(5.2rem + var(--safe-bottom));" class="fixed left-4 right-4 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
@@ -397,17 +356,16 @@
     <!-- VIEW 5: Dedicated About Developer Screen -->
     <div id="about-view" class="hidden space-y-3.5 animate-fade-up">
       <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm text-center">
-        <!-- Developer Photo Slot (Replace src="developer.jpg" with your photo in Android assets) -->
+        <!-- Developer Photo Slot (assets/profile.jpg) -->
         <div class="relative w-28 h-28 mx-auto mb-4">
           <img
-            src="developer.jpg"
+            src="assets/profile.jpg"
             alt="Saidul Laskar"
             onerror="this.style.display='none'; document.getElementById('dev-avatar-fallback').classList.remove('hidden');"
             class="w-28 h-28 rounded-full object-cover border-4 border-indigo-500/30 shadow-lg"
           />
           <div id="dev-avatar-fallback" class="hidden w-28 h-28 rounded-full bg-gradient-to-br from-indigo-600 via-violet-600 to-sky-500 text-white flex flex-col items-center justify-center text-2xl font-black shadow-lg border-4 border-white dark:border-slate-900">
             SL
-            <span class="text-[9px] font-semibold opacity-80 tracking-wider uppercase mt-0.5">Add Photo</span>
           </div>
           <span class="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900" title="Online"></span>
         </div>
@@ -560,15 +518,6 @@
     const THEME_KEY = 'seba_dashboard_theme_v2';
     const STREAK_KEY = 'seba_class_x_streak_v1';
 
-    const STUDY_TIPS = [
-      'Small daily progress beats last-minute cramming.',
-      'Revise one formula sheet before going to sleep.',
-      'Teach a topic aloud to lock it into memory.',
-      'Complete 1 pending chapter before opening social media.',
-      'Use Focus 25m timer for tough Maths or Science chapters.'
-    ];
-    let currentTipIdx = 0;
-
     function getStreak() {
       try {
         const s = JSON.parse(localStorage.getItem(STREAK_KEY) || '{}');
@@ -588,6 +537,7 @@
         }
       } catch (e) {}
     }
+
     const makeItem = (id, group, title, marks = 5) => ({
       id, group, title, marks, learned: false, revised: false, notes: ''
     });
@@ -771,12 +721,13 @@
     }
 
     let subjects = loadData();
-    let mainView = 'chapters'; // 'chapters' | 'analytics' | 'timer'
-    let activeSubject = 'all'; // 'all' | subject.id
+    let mainView = 'chapters';
+    let activeSubject = 'all';
     let currentFilter = 'all';
     let searchQuery = '';
     let editingNoteRef = null;
     let aboutOpen = false;
+
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('seba_class_x_clean_v4');
@@ -804,12 +755,10 @@
     }
 
     window.addEventListener('popstate', (event) => {
-      // If about modal is open, close it first
       if (aboutOpen) {
         closeAbout(true);
         return;
       }
-      // If notes modal is open, close it first
       if (editingNoteRef !== null) {
         closeNotes(true);
         return;
@@ -819,7 +768,6 @@
         activeSubject = event.state.subject || 'all';
         renderAll();
       } else {
-        // Fallback to main chapters view
         if (mainView !== 'chapters' || activeSubject !== 'all') {
           mainView = 'chapters';
           activeSubject = 'all';
@@ -1324,7 +1272,6 @@
     // =========================================================
     // 7. INIT
     // =========================================================
-    // Gentle auto-scroll (ping-pong left <-> right) for subject tabs
     let tabScrollDir = 1;
     let tabScrollPaused = false;
     let tabScrollResumeTimer = null;
@@ -1369,36 +1316,16 @@
       renderAll();
       startSubjectAutoScroll();
 
-      // Run opening splash screen progress animation
-      const splash = document.getElementById('splash-screen');
-      const splashBar = document.getElementById('splash-progress-bar');
-      const splashStatus = document.getElementById('splash-status');
-      if (splash && splashBar && splashStatus) {
-        let p = 0;
-        const steps = [
-          { at: 30, text: 'Loading SEBA syllabus...' },
-          { at: 65, text: 'Restoring saved progress...' },
-          { at: 95, text: 'Ready to study!' }
-        ];
-        const splashTimer = setInterval(() => {
-          p = Math.min(100, p + Math.floor(Math.random() * 14) + 10);
-          splashBar.style.width = `${p}%`;
-          const step = steps.find(s => p <= s.at) || steps[steps.length - 1];
-          splashStatus.textContent = `${step.text} ${p}%`;
-          if (p >= 100) {
-            clearInterval(splashTimer);
-            setTimeout(() => {
-              splash.classList.add('splash-hide');
-              setTimeout(() => splash.remove(), 480);
-            }, 220);
-          }
-        }, 140);
-      }
-
       document.getElementById('theme-toggle').addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
         localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
         syncThemeMeta();
+        lucide.createIcons();
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderTopicsView();
         lucide.createIcons();
       });
 
