@@ -299,6 +299,26 @@
       .android-bottom-bar button { padding: 0 12px !important; }
     }
 
+ 
+    /* PYQ paper layout — uses the app's existing theme */
+    .pyq-paper { color: #1f2937; }
+    .dark .pyq-paper { color: #e5e7eb; }
+    .pyq-paper .paper-head { padding: 16px; border-radius: 14px; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .dark .pyq-paper .paper-head { background: #111827; border-color: #334155; }
+    .pyq-paper .paper-section { margin: 18px 0 10px; padding: 9px 12px; border-left: 4px solid #6366f1; border-radius: 7px; background: #eef2ff; color: #3730a3; font-size: 13px; font-weight: 800; }
+    .dark .pyq-paper .paper-section { background: #25234b; color: #c7d2fe; }
+    .pyq-paper .paper-q { margin: 0 0 10px; padding: 13px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
+    .dark .pyq-paper .paper-q { background: #111827; border-color: #334155; }
+    .pyq-paper .paper-meta { display:flex; justify-content:space-between; gap:8px; color:#6366f1; font-size:11px; font-weight:800; margin-bottom:6px; }
+    .pyq-paper .paper-stem { font-size:13px; line-height:1.65; margin-bottom:8px; }
+    .pyq-paper .paper-opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:6px; }
+    .pyq-paper .paper-opt { padding:7px 9px; border-radius:7px; background:#f8fafc; border:1px solid #e2e8f0; font-size:12px; }
+    .dark .pyq-paper .paper-opt { background:#1e293b; border-color:#334155; }
+    .pyq-paper .paper-or { margin-top:9px; padding:10px; border-left:3px solid #f59e0b; border-radius:7px; background:#fffbeb; color:#78350f; font-size:12px; line-height:1.6; }
+    .dark .pyq-paper .paper-or { background:#42200655; color:#fde68a; }
+    .pyq-paper .paper-diagram { margin:9px 0; padding:8px; text-align:center; border:1px solid #cbd5e1; border-radius:8px; background:#f8fafc; overflow:hidden; }
+    .pyq-paper .paper-diagram svg { max-width:100%; height:auto; }
+
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-200 select-none">
@@ -440,7 +460,12 @@
       </section>
       <div id="pyq-selected-panel" class="hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
         <div class="flex items-center justify-between gap-2"><div><p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Selected Subject</p><h3 id="pyq-selected-title" class="text-sm font-extrabold mt-1"></h3></div><button onclick="clearPyqSubject()" class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Change</button></div>
-        <div class="mt-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3 text-xs text-slate-500 dark:text-slate-400">No question papers have been added yet. Papers will appear here when their data is added.</div>
+        <div id="pyq-paper-list" class="mt-4 space-y-3">
+          <button onclick="openScience2026Paper()" class="w-full p-4 rounded-xl text-left border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/15 transition">
+            <div class="flex items-center justify-between gap-3"><div><p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Final Examination • 2026</p><h4 class="text-sm font-extrabold mt-1">General Science</h4><p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">90 Marks • 3 Hours • English Version</p></div><i data-lucide="chevron-right" class="w-5 h-5 text-emerald-600"></i></div>
+          </button>
+        </div>
+        <div id="pyq-paper-content" class="hidden mt-4"></div>
       </div>
     </div>
 
@@ -1365,17 +1390,114 @@ Built with passion. Made for students.
       }
     }
 
+
+    // 2026 General Science PYQ — transcribed from the HTML supplied by the user.
+    const science2026A = [
+      ["The correct increasing order of atomic radius of the elements in second period of Modern Periodic table is:",["(a) Li > Be > B > C > N > O > F > Ne","(b) Ne > F > O > N > C > B > Be > Li","(c) Ne < F < O < N < C < B < Be < Li","(d) Li < Be < B < C < N < O < F < Ne"]],
+      ["What is the name of the following compound? CH₃–CH₂–COOH",["(a) Methanoic acid","(b) Ethanoic acid","(c) Propanoic acid","(d) Butanoic acid"]],
+      ["What happens when ethanol is heated with excess concentrated sulphuric acid?",["(a) will produce ethanoic acid","(b) will produce ethene","(c) will produce ester","(d) will evolve hydrogen gas"]],
+      ["Assertion (A): When CO₂ gas is passed through lime water for a long time, the solution first turns milky and then becomes colourless. Reason (R): Lime water first changes into calcium carbonate which then changes into calcium bicarbonate.",["(a) Both (A) and (R) are true, but (R) is not the correct explanation of (A).","(b) Both (A) and (R) are true and (R) is the correct explanation of (A).","(c) (A) is true, (R) is false.","(d) (A) is false, (R) is true."]],
+      ["Which of the following reaction is used in black and white photography?",["(a) CaCO₃ → Ca + CO₂","(b) 2AgBr → 2Ag + Br₂","(c) 2FeSO₄ → Fe₂O₃ + SO₂ + SO₃","(d) 2Pb(NO₃)₂ → 2PbO + 4NO₂ + O₂"]],
+      ["Four elements W, X, Y, Z having atomic numbers 11, 13, 16 and 17 respectively. Which one among them has the most metallic property?",["(a) X","(b) W","(c) Z","(d) Y"]],
+      ["A student conducts an activity where he burns methane in presence of oxygen. What is likely to form?",["(a) Carbon dioxide","(b) Water","(c) Carbon dioxide and water","(d) Carbon dioxide and oxygen"]],
+      ["An element 'Z' has atomic number 9. In which period and group, it can be placed in the Modern Periodic table?",["(a) Period 2, Group 7","(b) Period 7, Group 17","(c) Period 7, Group 7","(d) Period 2, Group 17"]],
+      ["The following structure of Carbon compound represents:",["(a) Methane","(b) Ethane","(c) Ethene","(d) Ethanol"],"ethane"],
+      ["When calcium oxide is added to water, it completely dissolves in water. What products are formed in this reaction?",["(a) Ca and H₂","(b) CaH","(c) Ca and H₂O","(d) Ca(OH)₂"]],
+      ["When manganese dioxide is heated with aluminium powder: 3MnO₂(s) + 4Al(s) → 3Mn(l) + X(s) + Heat. What could be the compound 'X'?",["(a) 2Al₂O₃","(b) 2Fe₂O₃","(c) 2AlCl","(d) 2MnO"]],
+      ["Ethane, with the molecular formula C₂H₆ has:",["(a) 6 covalent bonds","(b) 7 covalent bonds","(c) 8 covalent bonds","(d) 9 covalent bonds"]],
+      ["Fullerenes form a class of carbon allotropes. The first fullerene identified as:",["(a) C₁₂","(b) C₆₀","(c) C₂₀","(d) C₈₀"]],
+      ["When the litmus solution is neither acidic nor basic, its colour will be:",["(a) Blue","(b) Purple","(c) Yellow","(d) Brown"]],
+      ["Match Column-A with Column-B: (i) Liquid metal at room temperature → (p) Iodine; (ii) Non-metal with metallic lustre → (q) Gold; (iii) Most malleable metal → (r) Mercury.",["(a) (i)→(r), (ii)→(q), (iii)→(p)","(b) (i)→(r), (ii)→(p), (iii)→(q)","(c) (i)→(p), (ii)→(q), (iii)→(r)","(d) (i)→(q), (ii)→(r), (iii)→(p)"]],
+      ["What happens to the power dissipation, if the value of current passing through a conductor of constant resistance is doubled?",["(a) remains the same","(b) 2 times","(c) 3 times","(d) 4 times"]],
+      ["Priyanka performed an experiment and plotted the V–I graph of three samples of nichrome wire having resistance R₁, R₂ and R₃. For the same applied potential difference in which wire the current will be maximum?",["(a) R₁","(b) R₂","(c) R₃","(d) Same in all wires."],"vi"],
+      ["Two wires, one of manganin and the other of copper, have equal length and equal resistance. Which one of these wires will be thicker?",["(a) Manganin","(b) Copper","(c) Both are in same shape and size.","(d) None of the above"]],
+      ["Appliances that have metal body are generally connected to the earthing wire. What is the reason to earth these appliances?",["(a) To prevent excess of current.","(b) To prevent the leakage of current.","(c) To provide extra current to appliances.","(d) To provide high resistance to the appliances."]],
+      ["A person got a severe electric shock while touching a refrigerator. The reason could be: (i) no proper earthing (ii) manufacturing defect (iii) extra current flow (iv) voltage fluctuation.",["(a) Only (i) is correct.","(b) (i) and (ii), both are correct.","(c) (ii) and (iii) are correct.","(d) (i) and (iv) are correct."]],
+      ["A positively charged particle projected towards west is deflected towards north of a magnetic field. The direction of magnetic field is:",["(a) towards east","(b) upward","(c) towards south","(d) downward"]],
+      ["An object of size 4 cm height is placed in between centre of curvature and focus of a concave mirror of focal length 10 cm. The nature and size of the image will be:",["(a) real, inverted and bigger than 4 cm.","(b) real, inverted and smaller than 4 cm.","(c) virtual, erect and bigger than 4 cm.","(d) virtual, erect and smaller than 4 cm."]],
+      ["The focal length of the eye lens increases, when eye muscles are:",["(a) relaxed and lens becomes thinner.","(b) contract and lens becomes thicker.","(c) relaxed and lens becomes thicker.","(d) contract and lens becomes thinner."]],
+      ["If a virtual, erect and enlarged image is formed by a lens, then which of the following statement is correct?",["(a) Concave lens, object between optical centre and focus.","(b) Convex lens, object between focus and centre of curvature.","(c) Concave lens, object between focus and centre of curvature.","(d) Convex lens, object between optical centre and focus."]],
+      ["Fill up the gap: ______ is the process of using waste material to create new products.",["(a) Reusing","(b) Recycling","(c) Reducing","(d) Composting"]],
+      ["The average value for the amount of organic matter that is present at each step and reaches the next level of consumers:",["(a) 100%","(b) 10%","(c) 1%","(d) 0.1%"]],
+      ["Which of the following is a conventional as well as non-renewable source of energy?",["(a) Bio-mass","(b) Wind energy","(c) Hydro power plant","(d) Fossil fuel"]],
+      ["Match Column A & B: (i) Chipko Andolan → (r) Reni village; (ii) Amrita Devi Bishnoi → (p) Khejrali village; (iii) Narmada Bachao Andolan → (q) Sardar Sarovar Dam.",["(a) (i)→(q), (ii)→(p), (iii)→(r)","(b) (i)→(r), (ii)→(q), (iii)→(p)","(c) (i)→(r), (ii)→(p), (iii)→(q)","(d) (i)→(p), (ii)→(r), (iii)→(q)"]],
+      ["Which one is not a factor of abiotic component of an eco-system?",["(a) Rainfall","(b) Temperature","(c) Sunlight","(d) Insects"]],
+      ["Which option explains the disadvantage of using fossil fuel as energy sources?",["(a) It releases harmful gases into the atmosphere when burn.","(b) It is extracted from deep inside the earth.","(c) It uses oxygen in the process of burning.","(d) It is difficult to transport."]],
+      ["The breakdown of pyruvate to release carbon dioxide, water and energy takes place in the cell's:",["(a) cytoplasm","(b) mitochondria","(c) chloroplast","(d) nucleus"]],
+      ["Which of the following statements is not correct regarding the role of stomata in plants?",["(a) Gaseous exchange for photosynthesis takes place through stomata.","(b) Transpiration is controlled by opening and closing of stomata.","(c) Stomata usually remains open during the day.","(d) Plants close their stomata to reduce water loss during dehydration."]],
+      ["Pancreatic juice contains digestive enzymes for breaking down of:",["(a) proteins and carbohydrates only.","(b) proteins and fats only.","(c) carbohydrates and fats only.","(d) proteins, fats and carbohydrates."]],
+      ["Find out the name of the organ of human body which filters the waste and excess fluid from the blood.",["(a) Heart","(b) Lung","(c) Kidney","(d) Small intestine"]],
+      ["Match Column-I with Column-II: (i) Heart → (R) Pumping organ; (ii) Arteries & veins → (Q) Blood transporting pipes; (iii) RBC → (S) Carrier of oxygen; (iv) Platelets → (P) Clotting of blood.",["(a) (i)→(R), (ii)→(S), (iii)→(P), (iv)→(Q)","(b) (i)→(R), (ii)→(P), (iii)→(S), (iv)→(Q)","(c) (i)→(S), (ii)→(P), (iii)→(Q), (iv)→(R)","(d) (i)→(R), (ii)→(Q), (iii)→(P), (iv)→(S)"]],
+      ["The shedding off of matured leaves and fruits from plants is triggered by the hormone:",["(a) Gibberellin","(b) Abscisic acid","(c) Auxin","(d) Cytokinin"]],
+      ["The correct order for a simple reflex arc (P: Motor fibre, Q: Sensory fibre, R: Effector stimulated, S: Crosses synapse):",["(a) Q→S→P→R","(b) P→R→Q→S","(c) R→S→P→Q","(d) Q→S→R→P"]],
+      ["A multicellular organism that reproduces by the process of budding is:",["(a) Plasmodium","(b) Yeast","(c) Hydra","(d) Planaria"]],
+      ["In the female reproductive organ of a plant, which structure receives pollen grains during pollination?",["(a) P","(b) Q","(c) R","(d) S"],"pistil"],
+      ["The exchange of genetic material takes place in:",["(a) Vegetative reproduction","(b) Asexual reproduction","(c) Sexual reproduction","(d) Budding"]],
+      ["Cross between RRyy (round, green) and rrYY (wrinkled, yellow) pea plants gives F₁ seeds:",["(a) Round and green (RRyy)","(b) Wrinkled and green (rryy)","(c) Round and yellow (RrYy)","(d) Wrinkled and yellow (rrYY)"]],
+      ["Which of the following hormone is synthesized with the help of Iodine?",["(a) Adrenaline","(b) Auxin","(c) Thyroxine","(d) Insulin"]],
+      ["Which type of movement is shown by the plant in the tropism figure?",["(a) Phototropism","(b) Geotropism","(c) Hydrotropism","(d) Chemotropism"],"tropism"],
+      ["Which of the following is not a part of the female reproductive system in human beings?",["(a) Ovary","(b) Uterus","(c) Vas deferens","(d) Fallopian tube"]],
+      ["Offsprings produced through asexual reproduction show more similarity because: (iii) only one parent (iv) no gametes.",["(a) (i) and (ii)","(b) (i) and (iii)","(c) (ii) and (iv)","(d) (iii) and (iv)"]]
+    ];
+    const science2026B = [
+      ["Balance the following two chemical equations: (i) HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + H₂O (ii) BaCl₂ + H₂SO₄ → BaSO₄ + HCl","1+1=2M"],
+      ["Give reason for the use of the reduction process to obtain the following metals from their compounds: (i) Copper (ii) Sodium (iii) Mercury","1+1+1=3M"],
+      ["State two properties of carbon which lead to the huge number of carbon compounds we see around us.","2M"],
+      ["How does electronic configuration of an atom relate to its position in the Modern Periodic table? Explain how does the reactivity of metals changes in the Modern Periodic table.","1+2=3M","What is the basis of Mendeleev's periodic table? Mention two achievements of this periodic table. (1+2=3M)"],
+      ["Explain the nature of the covalent bond using the bond formation in CH₃Cl.","2M"],
+      ["Name two metals which will displace hydrogen from dilute acids and two metals which will not. What type of oxides are formed when non-metals combine with oxygen?","2+1=3M","Explain why tarnished copper vessels are cleaned with lemon or tamarind juice. Give reason why copper is used to make hot water tanks and not steel. (1½+1½=3M)"],
+      ["A circuit has three resistors 100 Ω, 200 Ω and 300 Ω, connected in series. If the voltage source is 12 V, calculate the current through each resistor and the total current in the circuit.","2M"],
+      ["A circuit has a fuse of 5 A. What is the maximum number of 100 W (220 V) bulbs that can be safely used in parallel connected with the circuit?","2M","Calculate the equivalent resistance of three resistors of 12 Ω each if connected as shown in the circuit. (2M)","resistors"],
+      ["A convex lens of focal length 10 cm forms a real and inverted image at a distance of 20 cm from the lens. Find the object distance. Also draw the ray diagram showing formation of image.","2M","An object is placed 15 cm from a concave mirror with a focal length of 10 cm. If the object is moved 5 cm closer to the mirror, how will the magnification change? (2M)"],
+      ["What is advanced sunrise and delayed sunset? What is the cause of occurrence of this phenomenon?","3M"],
+      ["Give the name of two energy sources that you would consider to be exhaustible. Give reason for your choice.","1+1=2M"],
+      ["(i) State two major problems that arise in establishing big Dams. (ii) Why should we be very conscious and economical while consuming the fossil fuel?","2+2=4M"],
+      ["How does binary fission differ from multiple fission?","2M","Describe the process of reproduction in Amoeba with the help of properly labelled diagrams. (2M)"],
+      ["Draw a longitudinal section of a human heart and show the course of blood flow through it with arrow marking.","2M","Describe the mechanism of urine formation through the excretory system in human. (2M)"],
+      ["What are the plant hormones? Give an example of a plant hormone that promotes growth.","1+1=2M","Why some diabetic patients are treated by giving insulin injection? (2M)"],
+      ["Draw the diagram of the human digestive system and label: (i) organ where bile remains stored (ii) gland secreting both hormones & enzymes (iii) largest gland (iv) part where starch digestion starts.","2+1=3M"],
+      ["What is an endocrine gland? State two differences between the endocrine gland and the exocrine gland.","1+2=3M"],
+      ["\"Variation is beneficial to the species, but it is not necessary for an individual.\" Justify the statement.","3M","What is evolution? Explain how homologous and analogous organs give evidence of evolutionary relationship. (1+2=3M)"]
+    ];
+    const scienceSvg = {
+      ethane: '<svg viewBox="0 0 220 120" width="220" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="2"><path d="M80 60H140M80 60V25M80 60V95M80 60H45M140 60V25M140 60V95M140 60H175"/></g><g fill="currentColor" font-size="16" font-weight="bold" text-anchor="middle"><text x="80" y="65">C</text><text x="140" y="65">C</text><text x="80" y="25">H</text><text x="80" y="103">H</text><text x="42" y="65">H</text><text x="140" y="25">H</text><text x="140" y="103">H</text><text x="178" y="65">H</text></g></svg>',
+      vi: '<svg viewBox="0 0 260 190" width="260" xmlns="http://www.w3.org/2000/svg"><path d="M40 155H230M40 155V20M40 155L115 35" stroke="#2563eb" stroke-width="2" fill="none"/><path d="M40 155L175 65" stroke="#16a34a" stroke-width="2"/><path d="M40 155L210 115" stroke="#dc2626" stroke-width="2"/><g fill="currentColor" font-size="13" font-weight="bold"><text x="18" y="25">Y (I)</text><text x="233" y="160">X (V)</text><text x="28" y="170">O</text><text x="118" y="34">R₁</text><text x="178" y="64">R₂</text><text x="213" y="114">R₃</text></g></svg>',
+      pistil: '<svg viewBox="0 0 240 210" width="240" xmlns="http://www.w3.org/2000/svg"><path d="M95 28C95 18 125 18 125 28C125 38 117 40 116 48L116 115C140 122 148 150 135 175C127 190 93 190 85 175C72 150 80 122 104 115L104 48C103 40 95 38 95 28Z" fill="#fef3c7" stroke="#92400e" stroke-width="2"/><ellipse cx="110" cy="155" rx="14" ry="20" fill="#fde68a" stroke="#b45309"/><g stroke="currentColor"><path d="M125 28H170M116 80H170M138 145H170M124 160L170 180"/></g><g fill="currentColor" font-size="14" font-weight="bold"><text x="176" y="33">P</text><text x="176" y="85">Q</text><text x="176" y="150">R</text><text x="176" y="185">S</text></g></svg>',
+      tropism: '<svg viewBox="0 0 240 170" width="240" xmlns="http://www.w3.org/2000/svg"><polygon points="75,155 125,155 135,120 65,120" fill="#d97706" stroke="#78350f" stroke-width="2"/><path d="M100 120C100 85 115 65 155 48" fill="none" stroke="#16a34a" stroke-width="4"/><ellipse cx="148" cy="44" rx="14" ry="7" fill="#22c55e"/><ellipse cx="162" cy="54" rx="12" ry="6" fill="#22c55e"/><circle cx="200" cy="35" r="16" fill="#facc15" stroke="#ca8a04"/><text x="100" y="142" fill="white" font-size="11" text-anchor="middle">Pot</text></svg>',
+      resistors: '<svg viewBox="0 0 260 130" width="260" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M20 65H60M60 25V105M60 25H95M60 65H95M60 105H95M165 25H200M165 65H200M165 105H200M200 25V105M200 65H240"/><rect x="95" y="16" width="70" height="18" fill="#dbeafe" stroke="#2563eb"/><rect x="95" y="56" width="70" height="18" fill="#dbeafe" stroke="#2563eb"/><rect x="95" y="96" width="70" height="18" fill="#dbeafe" stroke="#2563eb"/></g><g fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle"><text x="130" y="29">12 Ω</text><text x="130" y="69">12 Ω</text><text x="130" y="109">12 Ω</text></g></svg>'
+    };
+    function renderScience2026Paper() {
+      const root = document.getElementById('pyq-paper-content');
+      const sectionA = science2026A.map((q,i) => `<article class="paper-q"><div class="paper-meta"><span>Q${i+1}</span><span>1 Mark</span></div><div class="paper-stem">${q[0]}</div>${q[2] ? `<div class="paper-diagram">${scienceSvg[q[2]]}</div>` : ''}<div class="paper-opts">${q[1].map(o=>`<div class="paper-opt">${o}</div>`).join('')}</div></article>`).join('');
+      const sectionB = science2026B.map((q,i) => `<article class="paper-q"><div class="paper-meta"><span>Q${i+46}</span><span>${q[1]}</span></div><div class="paper-stem">${q[0]}</div>${q[2] ? `<div class="paper-or"><strong>OR</strong> — ${q[2]}${q[3] ? `<div class="paper-diagram">${scienceSvg[q[3]]}</div>` : ''}</div>` : ''}</article>`).join('');
+      root.innerHTML = `<div class="pyq-paper space-y-3"><button onclick="closeScience2026Paper()" class="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-300"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to papers</button><header class="paper-head"><p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">SEBA / ASSEB • User-provided paper</p><h2 class="text-base font-extrabold mt-1">2026 General Science — Final Examination</h2><p class="text-xs mt-2">Subject Code: C3 (B26-GS) | Full Marks: 90 | Pass Marks: 27 | Time: 3 Hours | English Version</p></header><div class="paper-section">Section - A: Multiple Choice Questions (Q1–Q45, 1 Mark Each)</div>${sectionA}<div class="paper-section">Section - B: Descriptive Questions (Q46–Q63)</div>${sectionB}<p class="text-[10px] text-slate-500 dark:text-slate-400">Source: HTML supplied by the user. Question wording and options are displayed as provided.</p></div>`;
+      document.getElementById('pyq-paper-list').classList.add('hidden');
+      root.classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function openScience2026Paper() { renderScience2026Paper(); }
+    function closeScience2026Paper() {
+      document.getElementById('pyq-paper-content').classList.add('hidden');
+      document.getElementById('pyq-paper-list').classList.remove('hidden');
+    }
+
     // =========================================================
     // 6. PYQ SUBJECT SELECTION
     // =========================================================
     function selectPyqSubject(subject) {
       document.getElementById('pyq-selected-title').textContent = subject;
       document.getElementById('pyq-selected-panel').classList.remove('hidden');
+      document.getElementById('pyq-paper-content').classList.add('hidden');
+      document.getElementById('pyq-paper-list').classList.remove('hidden');
+      document.getElementById('pyq-paper-list').innerHTML = subject === 'General Science'
+        ? '<button onclick="openScience2026Paper()" class="w-full p-4 rounded-xl text-left border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10"><p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Final Examination • 2026</p><h4 class="text-sm font-extrabold mt-1">General Science</h4><p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">90 Marks • 3 Hours • English Version</p></button>'
+        : '<div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3 text-xs text-slate-500 dark:text-slate-400">No question papers have been added yet.</div>';
       document.getElementById('pyq-subjects').classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function clearPyqSubject() {
+      document.getElementById('pyq-paper-content').classList.add('hidden');
       document.getElementById('pyq-selected-panel').classList.add('hidden');
       document.getElementById('pyq-subjects').classList.remove('hidden');
     }
