@@ -262,6 +262,44 @@
       #timer-view > * { border-radius: 24px !important; }
       #toast-container { left: 260px !important; right: 24px !important; bottom: 24px !important; }
     }
+
+    /* Theme correction for the existing desktop layout.
+       The desktop layout previously forced dark colors with !important,
+       so the Tailwind theme classes could only update part of the page. */
+    @media (min-width: 900px) {
+      html.dark body {
+        background: #080d1b !important;
+      }
+      html:not(.dark) body {
+        background: #f8fafc !important;
+      }
+      html:not(.dark) body::before {
+        background: none !important;
+      }
+      html.dark .android-header {
+        background: rgba(10,15,30,.88) !important;
+        border-bottom-color: rgba(148,163,184,.13) !important;
+      }
+      html:not(.dark) .android-header {
+        background: rgba(248,250,252,.92) !important;
+        border-bottom-color: rgba(203,213,225,.8) !important;
+      }
+      html.dark .android-bottom-bar {
+        background: rgba(12,18,35,.96) !important;
+        border-right-color: rgba(148,163,184,.13) !important;
+      }
+      html:not(.dark) .android-bottom-bar {
+        background: rgba(255,255,255,.97) !important;
+        border-right-color: rgba(203,213,225,.8) !important;
+        box-shadow: 14px 0 44px rgba(15,23,42,.06);
+      }
+      html:not(.dark) .android-bottom-bar button.text-indigo-600,
+      html:not(.dark) .android-bottom-bar button.dark\\:text-indigo-400 {
+        background: linear-gradient(110deg, rgba(99,102,241,.11), rgba(14,165,233,.04));
+        border-color: rgba(99,102,241,.18);
+      }
+    }
+
     @media (min-width: 900px) and (max-width: 1150px) {
       .android-content { width: calc(100% - 292px); margin-left: 270px !important; margin-right: 22px !important; }
       .android-header { margin-left: 230px; padding-left: 24px; padding-right: 24px; }
