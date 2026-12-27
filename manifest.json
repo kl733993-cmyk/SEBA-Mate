@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "app": "ExamHorizon",
+  "updatedAt": "2026-12-27",
+  "papers": [
+    {
+      "id": "science-2026",
+      "subject": "General Science",
+      "year": 2026,
+      "title": "SEBA HSLC 2026 – General Science",
+      "format": "html",
+      "path": "pyqs/science-2026.html",
+      "availability": "available"
+    }
+  ]
+}
