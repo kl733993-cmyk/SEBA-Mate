@@ -1,0 +1,35 @@
+/* Safe areas for Android Camera Cutout / Hyper Island & 3-Button / Gesture Navigation Bar */ :root { --safe-top: max(env(safe-area-inset-top, 0px), 24px); --safe-bottom: max(env(safe-area-inset-bottom, 0px), 20px); --safe-left: env(safe-area-inset-left, 0px); --safe-right: env(safe-area-inset-right, 0px); }
+
+@media (min-width: 768px) { :root { --safe-top: 14px; --safe-bottom: 16px; } }
+
+html, body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; }
+
+.android-header { padding-top: var(--safe-top); padding-left: calc(1rem + var(--safe-left)); padding-right: calc(1rem + var(--safe-right)); }
+
+.android-content { padding-left: calc(1rem + var(--safe-left)); padding-right: calc(1rem + var(--safe-right)); /* Reserve room for fixed bottom tab bar + Android nav buttons */ padding-bottom: calc(6.5rem + var(--safe-bottom)); }
+
+.android-bottom-bar { padding-bottom: var(--safe-bottom); padding-left: calc(0.5rem + var(--safe-left)); padding-right: calc(0.5rem + var(--safe-right)); }
+
+.toast-mobile-pos { bottom: calc(5.2rem + var(--safe-bottom)); }
+
+@media (min-width: 768px) { .toast-mobile-pos { bottom: 1.5rem; } }
+
+.no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Smooth edge fade for horizontal subject tabs */ .subject-marquee-wrap { position: relative; overflow-x: auto; -webkit-mask-image: linear-gradient(to right, transparent, black 14px, black calc(100% - 14px), transparent); mask-image: linear-gradient(to right, transparent, black 14px, black calc(100% - 14px), transparent); }
+
+/* Gentle slide-up animation for cards */ @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } } .animate-fade-up { animation: fadeSlideUp 0.28s ease-out both; }
+
+/* Confetti particle animation for completed chapters */ @keyframes confettiFall { 0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; } 100% { transform: translateY(140px) rotate(360deg) scale(0.4); opacity: 0; } } .confetti-piece { position: fixed; width: 7px; height: 7px; border-radius: 2px; pointer-events: none; z-index: 60; animation: confettiFall 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+
+/* Tactile press feel */ .press-pop { transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, border-color 0.2s; } .press-pop:active { transform: scale(0.95); }
+
+.progress-ring-circle { transition: stroke-dashoffset 0.5s ease-in-out; transform: rotate(-90deg); transform-origin: 50% 50%; }
+
+/* Animated gradient top progress bar */ @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } } .gradient-bar-animated { background: linear-gradient(90deg, #6366f1, #0ea5e9, #10b981, #6366f1); background-size: 200% 100%; animation: gradientShift 4s linear infinite; transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* Subtle pulse glow for header badge */ @keyframes softGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.25); } 50% { box-shadow: 0 0 0 6px rgba(99, 102, 241, 0); } } .glow-pulse { animation: softGlow 2.4s ease-in-out infinite; }
+
+/* Timer ring smooth transition */ .timer-ring-circle { transition: stroke-dashoffset 0.9s linear; transform: rotate(-90deg); transform-origin: 50% 50%; }
+
+/* Native App-like Active View Scale-In */ @keyframes appViewIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } } .app-view-animate { animation: appViewIn 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
