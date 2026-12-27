@@ -3,6 +3,52 @@
 'use strict';
 const KEY='seba_mate_4_data';
 const DEFAULTS=['English','General Mathematics','General Science','Social Science','Bengali MIL','Computer Science'];
+
+const SYLLABUS=[
+{title:'Bengali (MIL)',code:'02',marks:'100 • 3 hours • Pass 30',groups:[
+{heading:'Group A — Compulsory: Prose',items:['সাগর সঙ্গমে নবকুমার','নবযুগ','বাংলার বলাই','অরুনিমা সিনহা : আত্মবিশ্বাস ও সাহসের অন্য এক নাম','তোতা কাহিনী','কম্পিউটার কথা','ইন্টারনেট কথকতা','আদরিণী','এসো উদ্যোক্তা হই']},
+{heading:'Group A — Compulsory: Poetry',items:['প্রার্থনা','প্রতিনিধি','গ্রাম্যছবি','বিজয়া - দশমী (Final)','আবার আসিব ফিরে (Final)']},
+{heading:'Group A — Grammar & Writing',items:['Class IX grammar','বাক্য পরিবর্তন (সরল, যৌগিক, জটিল)','বিরাম চিহ্নের ব্যবহার','নত্ববিধি ও ষত্ববিধি','প্রত্যয়, বাকসংকোচন, সমাস, সন্ধি, বাগ্ধারা','ভাব সম্প্রসারণ / আবেদন পত্র লেখন','রচনা','দ্রুত পঠন','অপঠিত গদ্যাংশ']},
+{heading:'Group B — Optional',items:['Prose: অরণ্য প্রেমিক: লবটুলিয়ার কাহিনি (Final); পিতা ও পুত্র (Half-Yearly)','Poetry: জীবন সংগীত; কাণ্ডারী হুঁশিয়ার (Half-Yearly)','Grammar: বিপরীত শব্দ, বচন, প্রবাদ-প্রবচন, অশুদ্ধি সংশোধন, বাগ্বিধি']}
+]},
+{title:'English (Second Language)',code:'C1',marks:'Theory 90 + Spoken English IA 10 • Total 100 • Pass 30 (Written 27)',groups:[
+{heading:'Reading & Writing',items:['Reading comprehension: 1 seen + 1 unseen prose passage','Translation / substance writing','Essay / story writing','Letter writing / report writing']},
+{heading:'Grammar',items:['Class IX grammar','Determiners, tense forms, voice, narration, preposition','Vocabulary, synthesis of sentences, verb phrases','Sentence correction (clauses, modals, etc.)']},
+{heading:'First Flight — Prose',items:['A Letter to God','Nelson Mandela: Long Walk to Freedom','Glimpses of India (Coorg & Tea from Assam)','Madam Rides the Bus']},
+{heading:'First Flight — Poetry',items:['A Tiger in the Zoo','Amanda!','Animals','The Ball Poem','The Tale of Custard the Dragon']},
+{heading:'Footprints without Feet',items:['The Midnight Visitor','A Question of Trust','Footprints without Feet','The Hack Driver']}
+]},
+{title:'General Mathematics',code:'C2',marks:'Theory 90 + IA 10 • Total 100 • Pass 30 (Written 27)',groups:[{heading:'All 14 chapters — none omitted',items:['1. Real Numbers','2. Polynomials','3. Pair of Linear Equations in Two Variables','4. Quadratic Equations','5. Arithmetic Progressions','6. Triangles','7. Coordinate Geometry','8. Introduction to Trigonometry','9. Some Applications of Trigonometry','10. Circles','11. Areas Related to Circles','12. Surface Area and Volume','13. Statistics','14. Probability']}]},
+{title:'General Science',code:'C3',marks:'Theory 90 + Practical / IA 10 • Total 100 • Pass 30 (Written 27)',groups:[{heading:'Class X syllabus — verification required',items:['The supplied note contains Class IX chapter names only.','Class X C3 chapter list has not yet been provided or verified.','Do not treat the listed Class IX chapters as the HSLC Class X syllabus.']}]},
+{title:'Social Science',code:'C4',marks:'Theory 90 + Environmental Project IA 10 • Total 100 • Pass 30 (Written 27)',groups:[
+{heading:'Section I — History',items:['Partition of Bengal & Swadeshi Movement','Rise of Gandhi Era & Freedom Movement','Anti-British Uprising in Assam (Agrarian Revolutions)','Role of Assam in Freedom Movement','Cultural Heritage of India & North-East']},
+{heading:'Section II — Geography',items:['Economic Geography','Environment & Environmental Problems','Geography of the World','Geography of Assam']},
+{heading:'Section III — Political Science & Economics',items:['Indian Democracy','International Organisations (World Peace & Human Rights)','Financial Literacy','Economic Development']}
+]},
+{title:'Computer Science (Elective)',code:'34',marks:'Theory 70 (implied) + Practical 30',groups:[
+{heading:'HSLC theory chapters',items:['Ch 1 — Introduction to Computer Network','Ch 2 — HTML & CSS3 Part I; Lists / Tables / Images Part II; Links / Frames / Forms Part III','Ch 3 — Database Part II: MySQL','Ch 4 — Introduction to Loops','Ch 5 — Nested Loops in C','Ch 6 — Arrays in C','Ch 7 — Functions in C','Ch 8 — Pointers in C','Ch 10 — Introduction to OOP']},
+{heading:'Practical / project',items:['HTML','C Programs','MySQL','Viva','Ch 11 — Case Studies via project work','Ch 9 marked not necessary for HSLC in the supplied note']}
+]}
+];
+const HSLC_EXAMS=[
+['25 Feb 2027','Hindi (E), Manipuri (E), Santhali (E)','Morning'],
+['26 Feb 2027','Adv. Maths (E), Geography (E), History (E), Sanskrit (E), Computer Science (E), Commerce (E), Nepali (E), Arabic (E), Persian (E)','Morning'],
+['27 Feb 2027','Assamese (E)','Morning'],
+['1 Mar 2027','MIL / *Eng (IL)','Morning'],
+['2 Mar 2027','NSQF / vocational & other (E) subjects','Morning & Afternoon'],
+['5 Mar 2027','Social Science','Morning'],
+['8 Mar 2027','English','Morning'],
+['12 Mar 2027','Science','Morning'],
+['17 Mar 2027','General Mathematics','Morning']
+];
+const PREFINAL_EXAMS=[['12 Jan 2027','General Mathematics'],['13 Jan 2027','MIL'],['16 Jan 2027','Social Science'],['18 Jan 2027','General Science'],['19 Jan 2027','English'],['20 Jan 2027','Elective']];
+function routineTable(rows,headers){return '<table class="routine-table"><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';}
+function renderSyllabus(){
+$('#syllabusContent').innerHTML=SYLLABUS.map(s=>'<article class="syllabus-card"><h3>'+esc(s.title)+'</h3><div class="syllabus-meta">Subject code: '+esc(s.code)+' • '+esc(s.marks)+'</div>'+s.groups.map(g=>'<h4>'+esc(g.heading)+'</h4><ul>'+g.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>').join('')+'</article>').join('');
+$('#examRoutine').innerHTML=routineTable(HSLC_EXAMS.map(r=>[r[0],r[1],r[2]]),['Date','Subject(s)','Session'])+'<p class="routine-note">Practical examinations: 27 Jan–2 Feb 2027. Programme details are reproduced from the information you supplied; verify against the official revised notice.</p>';
+$('#prefinalRoutine').innerHTML=routineTable(PREFINAL_EXAMS,['Date','Subject'])+'<p class="routine-note">DLIEC Cachar, Silchar • 9:00 AM–12:00 Noon.</p>';
+}
+
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const dateKey=d=>{const x=new Date(d);return [x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-')};
@@ -20,7 +66,7 @@ function subjectName(id){return data.subjects.find(s=>s.id===id)?.name||id||'Gen
 function pct(s){return s.chapters.length?Math.round(s.chapters.filter(c=>c.done).length/s.chapters.length*100):0;}
 function applyTheme(){document.body.classList.toggle('light',data.theme==='light');$('#themeBtn').textContent=data.theme==='light'?'☾':'☼';}
 function setTheme(){data.theme=data.theme==='dark'?'light':'dark';applyTheme();save();}
-function go(page){const target=$('#page-'+page);if(!target)return;$$('.page').forEach(p=>p.classList.toggle('active',p===target));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#pageCrumb').textContent=page.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());$('#sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(page==='progress')renderProgress();}
+function go(page){const target=$('#page-'+page);if(!target)return;$$('.page').forEach(p=>p.classList.toggle('active',p===target));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#pageCrumb').textContent=page.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());$('#sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(page==='progress')renderProgress();if(page==='syllabus')renderSyllabus();}
 $$('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 $('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
 $('#themeBtn').addEventListener('click',setTheme);$('#settingsTheme').addEventListener('click',setTheme);
@@ -52,5 +98,5 @@ $('#timerReset').addEventListener('click',()=>{if(timer)clearInterval(timer);tim
 $('#exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='seba-mate-backup-'+today+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup downloaded');});
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!parsed||!Array.isArray(parsed.subjects)||!Array.isArray(parsed.tasks)||!Array.isArray(parsed.notes))throw Error('Invalid backup');if(!confirm('Restore this backup? Your current SEBA Mate data will be replaced.'))return;data=cleanData(parsed);save();applyTheme();renderAll();toast('Backup restored successfully');}catch(err){toast('Could not restore: invalid backup file');}finally{e.target.value='';}});
 $('#resetBtn').addEventListener('click',()=>{if(!confirm('This will permanently clear your SEBA Mate data in this browser. Export a backup first if needed. Continue?'))return;data=fresh();save();applyTheme();renderAll();toast('Your study space has been reset');});
-applyTheme();timerDisplay();renderAll();console.info('SEBA Mate 4.0 ready — local data only.');
+applyTheme();timerDisplay();renderAll();renderSyllabus();console.info('SEBA Mate 4.0 ready — local data only.');
 })();
