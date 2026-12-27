@@ -1,351 +1,317 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" id="meta-theme-color" />
-  <title>HSLC Mate — Class X Study Tracker</title>
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Google Fonts: Inter -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10121b">
+  <title>SEBA Mate — Your HSLC Study Companion</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- Separate Stylesheet -->
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-200 select-none">
+<body>
 
-  <!-- Toast Container (Positioned above Bottom Navigation Bar on Mobile, bottom-right on PC) -->
-  <div id="toast-container" class="fixed left-4 right-4 md:left-auto md:right-6 md:bottom-6 z-50 flex flex-col items-center md:items-end gap-2 pointer-events-none toast-mobile-pos"></div>
+<div class="app-shell">
 
-  <!-- Sticky Safe Top Header (Android Camera/Hyper Island safe + PC Top Navigation) -->
-  <header class="android-header sticky top-0 z-30 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/70 pb-3">
-    <div class="max-w-lg md:max-w-5xl mx-auto flex items-center justify-between gap-3">
-      <!-- Brand Logo -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="p-2.5 rounded-xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white shadow-sm shrink-0">
-          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-base md:text-lg font-extrabold tracking-tight truncate">
-            HSLC Mate
-          </h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-            SEBA Class X • Offline Tracker
-          </p>
-        </div>
-      </div>
-
-      <!-- PC Dedicated Top Navigation (Hidden on Android/Mobile) -->
-      <nav class="hidden md:flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-1 shadow-sm">
-        <button id="pc-nav-chapters" onclick="navigateMain('chapters')" class="pc-nav-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 transition">
-          <i data-lucide="book-open-check" class="w-4 h-4"></i> Chapters
-        </button>
-        <button id="pc-nav-routine" onclick="navigateMain('routine')" class="pc-nav-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <i data-lucide="calendar-days" class="w-4 h-4"></i> Routine
-        </button>
-        <button id="pc-nav-analytics" onclick="navigateMain('analytics')" class="pc-nav-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <i data-lucide="pie-chart" class="w-4 h-4"></i> Analytics
-        </button>
-        <button id="pc-nav-timer" onclick="navigateMain('timer')" class="pc-nav-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <i data-lucide="timer" class="w-4 h-4"></i> <span id="pc-nav-timer-label">Timer</span>
-        </button>
-        <button id="pc-nav-about" onclick="navigateMain('about')" class="pc-nav-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <i data-lucide="user-circle-2" class="w-4 h-4"></i> About
-        </button>
-      </nav>
-
-      <!-- Right Badges & Theme Toggle -->
-      <div class="flex items-center gap-2 shrink-0">
-        <span id="header-streak-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400 border border-amber-200/70 dark:border-amber-500/30">
-          🔥 0d
-        </span>
-        <span id="header-pct-badge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-500/30 glow-pulse">
-          0%
-        </span>
-        <button id="theme-toggle" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 press-pop" title="Toggle Theme">
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-indigo-600"></i>
-        </button>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <div>
+        <h2>SEBA Mate</h2>
+        <span>YOUR STUDY SPACE</span>
       </div>
     </div>
 
-    <!-- Live Animated Progress Bar -->
-    <div class="max-w-lg md:max-w-5xl mx-auto mt-2.5 h-1 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
-      <div id="header-live-bar" class="h-full rounded-full gradient-bar-animated" style="width: 0%;"></div>
-    </div>
-  </header>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <button class="nav-item active" data-page="dashboard"><span>◫</span> Dashboard</button>
+      <button class="nav-item" data-page="subjects"><span>▤</span> My Subjects</button>
+      <button class="nav-item" data-page="planner"><span>▦</span> Study Planner</button>
+      <button class="nav-item" data-page="notes"><span>▧</span> My Notes</button>
+      <button class="nav-item" data-page="focus"><span>◷</span> Focus Timer</button>
+    </nav>
 
-  <!-- Main Scrollable Content -->
-  <div class="android-content max-w-lg md:max-w-5xl mx-auto pt-4 md:pb-12">
+    <div class="nav-label">PERSONAL</div>
+    <nav class="side-nav">
+      <button class="nav-item" data-page="analytics"><span>◩</span> My Progress</button>
+      <button class="nav-item" data-page="about"><span>♡</span> About Developer</button>
+      <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+    </nav>
 
-    <!-- VIEW 1: Chapters (All or Single Subject) -->
-    <div id="chapters-view" class="animate-fade-up">
-      <!-- Horizontal Subject Tabs (Auto-scrolls gently on mobile) -->
-      <nav id="subject-tabs-nav" class="subject-marquee-wrap mb-3.5 -mx-1 px-2 no-scrollbar">
-        <div id="subject-tabs" class="flex items-center gap-1.5 min-w-max py-1"></div>
-      </nav>
-
-      <!-- Clean 3-Card KPI Strip -->
-      <section id="kpi-strip" class="grid grid-cols-3 gap-2.5 md:gap-4 mb-3.5"></section>
-
-      <!-- Search & Filter Bar (Stacked on Android, side-by-side on PC) -->
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 mb-3.5">
-        <div class="relative flex-1 md:max-w-sm">
-          <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-          <input id="search-input" type="text" placeholder="Search chapter or topic..." class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 select-text" />
-        </div>
-
-        <div id="filter-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition active:scale-95">All</button>
-          <button data-filter="pending" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition active:scale-95">Pending</button>
-          <button data-filter="learned" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition active:scale-95">Learned</button>
-          <button data-filter="revised" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition active:scale-95">Revised</button>
+    <div class="sidebar-bottom">
+      <div class="mini-profile">
+        <img src="assets/profile.jpg" alt="Profile">
+        <div>
+          <strong>Student Workspace</strong>
+          <small>HSLC Preparation</small>
         </div>
       </div>
-
-      <!-- Topics Card -->
-      <main class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
-        <div id="section-header" class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2"></div>
-        <div id="topics-list" class="divide-y divide-slate-100 dark:divide-slate-800/80"></div>
-      </main>
+      <p>Made with passion for students.</p>
     </div>
+  </aside>
 
-    <!-- VIEW 2: Analytics Tab -->
-    <div id="analytics-view" class="hidden space-y-4 animate-fade-up">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-        <!-- Progress Ring Card -->
-        <div class="md:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex items-center gap-5">
-          <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
-            <svg class="w-24 h-24" viewBox="0 0 100 100">
-              <circle class="text-slate-200 dark:text-slate-800" stroke-width="10" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50" />
-              <circle id="analytics-ring" class="progress-ring-circle text-indigo-600 dark:text-indigo-500" stroke-width="10" stroke-linecap="round" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50" stroke-dasharray="251.33" stroke-dashoffset="251.33" />
-            </svg>
-            <span id="analytics-overall-pct" class="absolute text-xl font-extrabold">0%</span>
-          </div>
+  <main class="main-content">
+    <header class="topbar">
+      <div class="mobile-brand">
+        <div class="brand-icon">S</div>
+        <strong>SEBA Mate</strong>
+      </div>
+      <div class="breadcrumb" id="breadcrumb">Workspace / Dashboard</div>
+      <div class="top-actions">
+        <span class="today-label" id="todayLabel"></span>
+        <button class="icon-button" id="themeToggle" title="Toggle theme">☼</button>
+      </div>
+    </header>
+
+    <div class="page-container">
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
           <div>
-            <h2 class="text-base font-bold">Overall Progress</h2>
-            <p id="analytics-summary-text" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+            <div class="eyebrow">YOUR PERSONAL STUDY SPACE</div>
+            <h1>Let's make today <span>count.</span></h1>
+            <p class="muted">Every small step brings you closer to your goal.</p>
+          </div>
+          <div class="date-card">
+            <span>YOUR STUDY DAY</span>
+            <strong id="fullDate">Today</strong>
           </div>
         </div>
 
-        <!-- Totals Grid -->
-        <div class="md:col-span-7 grid grid-cols-3 gap-2.5 md:gap-4">
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col justify-center text-center">
-            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Chapters</div>
-            <div id="an-total" class="text-2xl md:text-3xl font-extrabold mt-1">0</div>
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="hero-tag">HSLC PREPARATION</span>
+            <h2>Your future is built<br>one chapter at a time.</h2>
+            <p>Stay consistent. Track your progress. Keep moving forward.</p>
+            <button class="primary-button" data-goto="subjects">Explore Subjects <span>→</span></button>
           </div>
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col justify-center text-center">
-            <div class="text-[11px] font-medium text-sky-600 dark:text-sky-400">Learned</div>
-            <div id="an-learned" class="text-2xl md:text-3xl font-extrabold text-sky-600 dark:text-sky-400 mt-1">0</div>
-          </div>
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col justify-center text-center">
-            <div class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">Revised</div>
-            <div id="an-revised" class="text-2xl md:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0</div>
-          </div>
+          <div class="hero-decoration">S</div>
         </div>
-      </div>
 
-      <!-- Subject Breakdown -->
-      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
-        <div class="flex items-center justify-between mb-3.5">
-          <h3 class="text-sm font-bold">Subject Breakdown</h3>
-          <div class="flex items-center gap-3 text-[11px] font-medium text-slate-500">
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-500"></span> Learned</span>
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Revised</span>
+        <div class="section-heading">
+          <div>
+            <h2>Overview</h2>
+            <p>Your preparation at a glance.</p>
           </div>
         </div>
-        <div id="analytics-subject-bars" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-      </section>
-    </div>
 
-    <!-- VIEW 3: Dedicated Timer Tab -->
-    <div id="timer-view" class="hidden animate-fade-up">
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 md:p-10 shadow-sm flex flex-col items-center text-center max-w-lg mx-auto">
-        <!-- Mode Selector -->
-        <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 mb-4">
-          <button id="mode-focus" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">Focus 25m</button>
-          <button id="mode-long" class="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 transition">Deep 50m</button>
-          <button id="mode-break" class="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 transition">Break 5m</button>
-        </div>
-
-        <!-- Custom Timer Input -->
-        <div class="flex items-center gap-2 mb-5">
-          <input id="custom-timer-mins" type="number" min="1" max="240" placeholder="Custom min" class="w-28 px-3 py-1.5 rounded-xl text-xs font-semibold text-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 select-text" />
-          <button id="set-custom-timer-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 dark:bg-indigo-600/20 dark:text-indigo-300 text-white press-pop">Set</button>
-        </div>
-
-        <!-- Big Clock with Animated Circular Ring -->
-        <div class="relative w-52 h-52 flex items-center justify-center mb-5">
-          <svg class="w-52 h-52" viewBox="0 0 180 180">
-            <circle class="text-slate-100 dark:text-slate-800" stroke-width="10" stroke="currentColor" fill="transparent" r="78" cx="90" cy="90" />
-            <circle id="timer-ring" class="timer-ring-circle text-indigo-600 dark:text-indigo-500" stroke-width="10" stroke-linecap="round" stroke="currentColor" fill="transparent" r="78" cx="90" cy="90" stroke-dasharray="490.09" stroke-dashoffset="0" />
-          </svg>
-          <div class="absolute flex flex-col items-center">
-            <div id="timer-display" class="text-5xl font-black font-mono tracking-tight text-slate-900 dark:text-white">25:00</div>
-            <span id="timer-mode-label" class="text-[10px] font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mt-1">Focus</span>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top"><span>Total Subjects</span><span class="stat-icon purple">▤</span></div>
+            <strong id="totalSubjects">6</strong>
+            <small>Core learning areas</small>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span>Completed Chapters</span><span class="stat-icon green">✓</span></div>
+            <strong id="completedChapters">0</strong>
+            <small>Keep up the momentum</small>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span>Study Tasks</span><span class="stat-icon orange">▦</span></div>
+            <strong id="pendingTasks">0</strong>
+            <small>Tasks remaining</small>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span>Focus Time</span><span class="stat-icon blue">◷</span></div>
+            <strong id="focusHours">0h</strong>
+            <small>Total recorded sessions</small>
           </div>
         </div>
-        <p id="timer-status-text" class="text-xs text-slate-500 dark:text-slate-400 mb-7">Stay focused on one chapter at a time.</p>
 
-        <!-- Controls -->
-        <div class="flex items-center gap-3 w-full max-w-xs justify-center">
-          <button id="timer-start" class="flex-1 inline-flex items-center justify-center gap-2 py-3.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-700 text-white shadow-sm transition active:scale-95">
-            <i data-lucide="play" class="w-4 h-4"></i> Start
-          </button>
-          <button id="timer-pause" class="hidden flex-1 inline-flex items-center justify-center gap-2 py-3.5 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-600 active:bg-amber-600 text-white shadow-sm transition active:scale-95">
-            <i data-lucide="pause" class="w-4 h-4"></i> Pause
-          </button>
-          <button id="timer-reset" class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition active:scale-95" title="Reset Timer">
-            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- VIEW 4: Exam Routine & Countdowns (Side-by-side on PC) -->
-    <div id="routine-view" class="hidden animate-fade-up">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 md:p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <h2 class="text-sm font-bold">Pre-Final Exam 2027</h2>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">DLIEC Cachar, Silchar • 9 AM – 12 Noon</p>
+        <div class="dashboard-grid">
+          <div class="panel">
+            <div class="panel-heading">
+              <div><h3>Subject Progress</h3><p>Track your chapter completion.</p></div>
+              <button class="text-button" data-goto="subjects">View all →</button>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400">Jan 2027</span>
+            <div id="dashboardSubjects" class="progress-list"></div>
           </div>
-          <div id="prefinal-routine-list" class="space-y-2"></div>
-        </section>
 
-        <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 md:p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <h2 class="text-sm font-bold">HSLC Final Exam 2027</h2>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">SEBA / ASSEB Div-I • 9 AM – 12 Noon</p>
+          <div class="panel">
+            <div class="panel-heading">
+              <div><h3>Today's Tasks</h3><p>Your study checklist.</p></div>
+              <button class="text-button" data-goto="planner">Manage →</button>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400">Feb–Mar</span>
+            <div id="dashboardTasks" class="task-list"></div>
           </div>
-          <div id="hslc-routine-list" class="space-y-2"></div>
-        </section>
-      </div>
-    </div>
-
-    <!-- VIEW 5: Dedicated About Developer Screen -->
-    <div id="about-view" class="hidden space-y-3.5 animate-fade-up">
-      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 md:p-8 shadow-sm text-center max-w-lg mx-auto">
-        <!-- Developer Photo Slot (assets/profile.jpg) -->
-        <div class="relative w-28 h-28 mx-auto mb-4">
-          <img
-            src="assets/profile.jpg"
-            alt="Saidul Laskar"
-            onerror="this.style.display='none'; document.getElementById('dev-avatar-fallback').classList.remove('hidden');"
-            class="w-28 h-28 rounded-full object-cover border-4 border-indigo-500/30 shadow-lg"
-          />
-          <div id="dev-avatar-fallback" class="hidden w-28 h-28 rounded-full bg-gradient-to-br from-indigo-600 via-violet-600 to-sky-500 text-white flex flex-col items-center justify-center text-2xl font-black shadow-lg border-4 border-white dark:border-slate-900">
-            SL
-          </div>
-          <span class="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900" title="Online"></span>
         </div>
 
-        <h2 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Saidul Laskar</h2>
-        <p class="text-xs font-medium text-indigo-600 dark:text-indigo-400 mt-0.5">Student &amp; Web App Developer • Assam, India</p>
-
-        <div class="inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-500/30">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          HSLC Mate • v2.0
-        </div>
-
-        <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300 mt-4 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200/70 dark:border-slate-800 text-left">
-          Built to help SEBA Class X (HSLC) students track their syllabus cleanly, stay focused with a custom animated timer, and monitor upcoming exam routines — with all progress saved safely on the device.
-        </p>
-
-        <div class="grid grid-cols-3 gap-2.5 mt-4">
-          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800">
-            <div class="text-[10px] font-semibold text-slate-400 uppercase">Storage</div>
-            <div class="text-xs font-bold mt-0.5">Offline</div>
-          </div>
-          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800">
-            <div class="text-[10px] font-semibold text-slate-400 uppercase">Board</div>
-            <div class="text-xs font-bold mt-0.5">SEBA</div>
-          </div>
-          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800">
-            <div class="text-[10px] font-semibold text-slate-400 uppercase">Support</div>
-            <div class="text-xs font-bold mt-0.5">Android &amp; PC</div>
-          </div>
+        <div class="quote-card">
+          <span>✦ DAILY REMINDER</span>
+          <p>"Success is the sum of small efforts, repeated day in and day out."</p>
         </div>
       </section>
-    </div>
 
-  </div>
-
-  <!-- Fixed Android Bottom App Navigation Bar (Hidden on PC) -->
-  <nav class="android-bottom-bar md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 pt-2">
-    <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
-      <button id="nav-chapters" onclick="navigateMain('chapters')" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-indigo-600 dark:text-indigo-400 transition active:scale-95">
-        <i data-lucide="book-open-check" class="w-5 h-5"></i>
-        <span class="text-[10px] font-bold">Chapters</span>
-      </button>
-      <button id="nav-routine" onclick="navigateMain('routine')" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition active:scale-95">
-        <i data-lucide="calendar-days" class="w-5 h-5"></i>
-        <span class="text-[10px] font-semibold">Routine</span>
-      </button>
-      <button id="nav-analytics" onclick="navigateMain('analytics')" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition active:scale-95">
-        <i data-lucide="pie-chart" class="w-5 h-5"></i>
-        <span class="text-[10px] font-semibold">Analytics</span>
-      </button>
-      <button id="nav-timer" onclick="navigateMain('timer')" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition active:scale-95">
-        <div class="relative">
-          <i data-lucide="timer" class="w-5 h-5"></i>
-          <span id="timer-active-dot" class="hidden absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500"></span>
+      <!-- SUBJECTS -->
+      <section class="page" id="page-subjects">
+        <div class="page-heading">
+          <div><div class="eyebrow">YOUR LEARNING LIBRARY</div><h1>My Subjects</h1><p class="muted">Manage your subjects and chapter progress.</p></div>
         </div>
-        <span id="nav-timer-label" class="text-[10px] font-semibold">Timer</span>
-      </button>
-      <button id="nav-about" onclick="navigateMain('about')" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition active:scale-95">
-        <i data-lucide="user-circle-2" class="w-5 h-5"></i>
-        <span class="text-[10px] font-semibold">About</span>
-      </button>
-    </div>
-  </nav>
+        <div class="subject-summary" id="subjectSummary"></div>
+        <div class="subject-grid" id="subjectGrid"></div>
+      </section>
 
-  <!-- Minimal Notes Modal (Android Back Button friendly) -->
-  <div id="notes-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm">
-    <div style="padding-bottom: var(--safe-bottom);" class="bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-800 rounded-t-3xl sm:rounded-2xl shadow-xl w-full max-w-lg overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
-        <h3 id="notes-modal-title" class="font-bold text-sm truncate pr-2">Notes</h3>
-        <button id="close-notes-modal" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="p-4">
-        <textarea id="notes-textarea" rows="5" class="w-full p-3.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y select-text" placeholder="Write formulas, key points, or page numbers..."></textarea>
-      </div>
-      <div class="flex justify-end gap-2.5 px-4 pb-4">
-        <button id="cancel-notes-btn" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 active:scale-95">Cancel</button>
-        <button id="save-notes-btn" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white active:scale-95">Save Note</button>
-      </div>
-    </div>
-  </div>
+      <!-- PLANNER -->
+      <section class="page" id="page-planner">
+        <div class="page-heading">
+          <div><div class="eyebrow">STAY ORGANIZED</div><h1>Study Planner</h1><p class="muted">Plan your work and complete it on time.</p></div>
+        </div>
+        <div class="panel form-panel">
+          <h3>Create a study task</h3>
+          <form id="taskForm" class="inline-form">
+            <input id="taskTitle" type="text" placeholder="What do you need to study?" required maxlength="100">
+            <select id="taskSubject">
+              <option value="">General</option>
+              <option>English</option><option>General Mathematics</option>
+              <option>General Science</option><option>Social Science</option>
+              <option>Bengali MIL</option><option>Computer Science</option>
+            </select>
+            <input id="taskDate" type="date" required>
+            <button class="primary-button" type="submit">+ Add Task</button>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><div><h3>Your Tasks</h3><p>Check off tasks as you complete them.</p></div></div>
+          <div id="allTasks" class="task-list"></div>
+        </div>
+      </section>
 
-  <!-- Separate JavaScript -->
-  <script src="script.js"></script>
+      <!-- NOTES -->
+      <section class="page" id="page-notes">
+        <div class="page-heading">
+          <div><div class="eyebrow">YOUR PERSONAL KNOWLEDGE BASE</div><h1>My Notes</h1><p class="muted">Save important ideas, formulas and revision points.</p></div>
+        </div>
+        <div class="panel">
+          <form id="noteForm" class="note-form">
+            <input id="noteTitle" type="text" placeholder="Note title" required maxlength="100">
+            <select id="noteSubject">
+              <option>General</option><option>English</option>
+              <option>General Mathematics</option><option>General Science</option>
+              <option>Social Science</option><option>Bengali MIL</option>
+              <option>Computer Science</option>
+            </select>
+            <textarea id="noteContent" rows="5" placeholder="Write your notes here..." required></textarea>
+            <button class="primary-button" type="submit">Save Note</button>
+          </form>
+        </div>
+        <div class="section-heading"><div><h2>Saved Notes</h2><p>Your notes are stored on this device.</p></div></div>
+        <div class="notes-grid" id="notesGrid"></div>
+      </section>
+
+      <!-- FOCUS -->
+      <section class="page" id="page-focus">
+        <div class="page-heading">
+          <div><div class="eyebrow">DEEP WORK MODE</div><h1>Focus Timer</h1><p class="muted">One task. One session. No distractions.</p></div>
+        </div>
+        <div class="focus-layout">
+          <div class="panel timer-panel">
+            <span class="eyebrow">POMODORO SESSION</span>
+            <div class="timer-circle">
+              <div>
+                <strong id="timerDisplay">25:00</strong>
+                <span id="timerStatus">READY TO FOCUS</span>
+              </div>
+            </div>
+            <div class="timer-presets">
+              <button class="preset active" data-minutes="25">25 min</button>
+              <button class="preset" data-minutes="45">45 min</button>
+              <button class="preset" data-minutes="60">60 min</button>
+            </div>
+            <div class="timer-controls">
+              <button class="primary-button" id="startTimer">Start Focus</button>
+              <button class="secondary-button" id="resetTimer">Reset</button>
+            </div>
+            <p class="muted timer-tip">Tip: Keep your phone away and focus on one chapter.</p>
+          </div>
+          <div class="panel focus-info">
+            <h3>Your Focus Record</h3>
+            <div class="focus-record"><span>Total focus sessions</span><strong id="sessionCount">0</strong></div>
+            <div class="focus-record"><span>Total focus minutes</span><strong id="sessionMinutes">0</strong></div>
+            <div class="focus-record"><span>Completed today</span><strong id="todayMinutes">0 min</strong></div>
+            <div class="tip-box"><strong>Remember</strong><p>Consistency beats intensity. A focused 25-minute session is better than hours of distracted studying.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="page" id="page-analytics">
+        <div class="page-heading">
+          <div><div class="eyebrow">YOUR JOURNEY</div><h1>My Progress</h1><p class="muted">See how far you have come.</p></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><span>Overall Completion</span><strong id="analyticsProgress">0%</strong><small>Across all subjects</small></div>
+          <div class="stat-card"><span>Chapters Completed</span><strong id="analyticsChapters">0</strong><small>Learning milestones</small></div>
+          <div class="stat-card"><span>Tasks Completed</span><strong id="analyticsTasks">0</strong><small>Planner achievements</small></div>
+          <div class="stat-card"><span>Focus Sessions</span><strong id="analyticsSessions">0</strong><small>Deep work sessions</small></div>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><div><h3>Subject-wise performance</h3><p>Completion based on your chapter tracker.</p></div></div>
+          <div id="analyticsSubjects" class="progress-list"></div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="page" id="page-about">
+        <div class="page-heading">
+          <div><div class="eyebrow">THE STORY BEHIND THE PROJECT</div><h1>About SEBA Mate</h1><p class="muted">A student-focused project built with purpose.</p></div>
+        </div>
+        <div class="about-hero">
+          <div class="about-logo">S</div>
+          <h2>Learning deserves better tools.</h2>
+          <p>SEBA Mate is designed to make exam preparation more organized, focused and accessible.</p>
+        </div>
+        <div class="panel developer-card">
+          <img src="assets/profile.jpg" alt="Saidul Laskar" class="developer-photo">
+          <div class="developer-info">
+            <span class="eyebrow">MEET THE DEVELOPER</span>
+            <h2>Saidul Laskar</h2>
+            <p class="developer-role">Creator of SEBA Mate</p>
+            <p>I believe meaningful ideas don't need a big company or expensive resources to become real. With curiosity, dedication and a passion for technology, I created SEBA Mate to make learning more organized and student-friendly.</p>
+            <p>This project represents a simple vision: build useful things, keep learning, and make technology accessible to everyone.</p>
+            <div class="developer-sign">Dream big. Learn consistently. Build something extraordinary.</div>
+          </div>
+        </div>
+        <div class="about-values">
+          <div class="panel"><strong>01 / Purpose</strong><h3>Student First</h3><p>Designed around the everyday needs of students.</p></div>
+          <div class="panel"><strong>02 / Privacy</strong><h3>Your Data, Your Device</h3><p>Your study information stays in your browser.</p></div>
+          <div class="panel"><strong>03 / Vision</strong><h3>Keep Improving</h3><p>Built with the belief that learning tools can always get better.</p></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="page-heading">
+          <div><div class="eyebrow">PERSONALIZE YOUR SPACE</div><h1>Settings</h1><p class="muted">Manage your preferences and local data.</p></div>
+        </div>
+        <div class="panel settings-panel">
+          <h3>Appearance</h3>
+          <div class="setting-row"><div><strong>Dark mode</strong><p>Switch between dark and light appearance.</p></div><button class="secondary-button" id="settingsTheme">Toggle Theme</button></div>
+          <div class="divider"></div>
+          <h3>Data management</h3>
+          <div class="setting-row"><div><strong>Export your data</strong><p>Download a backup of your subjects, tasks and notes.</p></div><button class="primary-button" id="exportData">Export Backup</button></div>
+          <div class="setting-row"><div><strong>Restore backup</strong><p>Restore your saved SEBA Mate backup file.</p></div><button class="secondary-button" id="importButton">Import Backup</button><input type="file" id="importFile" accept=".json" hidden></div>
+          <div class="setting-row danger-row"><div><strong>Reset all data</strong><p>Delete all locally saved progress and notes.</p></div><button class="danger-button" id="resetData">Reset Data</button></div>
+        </div>
+        <p class="storage-note">SEBA Mate stores your information in this browser using LocalStorage. Clearing browser data may erase your progress. Export backups regularly.</p>
+      </section>
+
+      <footer class="app-footer">SEBA Mate <span>•</span> Built for better learning <span>•</span> 2026</footer>
+    </div>
+  </main>
+</div>
+
+<nav class="mobile-nav">
+  <button class="active" data-page="dashboard"><span>◫</span><small>Home</small></button>
+  <button data-page="subjects"><span>▤</span><small>Subjects</small></button>
+  <button data-page="planner"><span>▦</span><small>Planner</small></button>
+  <button data-page="focus"><span>◷</span><small>Focus</small></button>
+  <button data-page="settings"><span>⚙</span><small>Settings</small></button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
 </body>
 </html>
