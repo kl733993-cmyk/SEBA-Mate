@@ -3,7 +3,7 @@
 This project wraps the existing ExamHorizon web app in a local WebView. The original dashboard HTML, standalone Science 2026 PYQ page and profile image are bundled under `app/src/main/assets/www/`; the PYQ remains a separate HTML file and its relative link is preserved.
 
 ## Open and build
-1. Open this `android/` folder in Android Studio.
+1. Open this `android/` folder in Android Studio (this is the standalone Android Studio project).
 2. Install Android SDK Platform 36 and JDK 17 if prompted.
 3. Allow Gradle sync, then choose **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
 4. APK output: `app/build/outputs/apk/debug/app-debug.apk`.
@@ -19,5 +19,5 @@ The HTML files are bundled locally, but the current website references Tailwind 
 ## Details
 - App label: ExamHorizon | Application ID: `com.examhorizon.app`
 - Version 1.0.0 | Min SDK 24 | Target SDK 35
-- Kotlin 2.0.21 | Android Gradle Plugin 8.9.1 | Java 17
+- Kotlin 2.4.0 | Android Gradle Plugin 8.9.1 | Java 17
 - Google Mobile Ads SDK (Legacy) 25.6.0
