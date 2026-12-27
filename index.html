@@ -238,7 +238,7 @@
         background: linear-gradient(110deg, rgba(99,102,241,.2), rgba(56,189,248,.07));
         border-color: rgba(129,140,248,.22);
       }
-      #chapters-view, #analytics-view, #timer-view, #routine-view, #about-view {
+      #chapters-view, #analytics-view, #routine-view, #about-view {
         max-width: 1120px;
         margin: 0 auto;
       }
@@ -253,13 +253,11 @@
       #filter-pills { margin-bottom: 18px !important; }
       #section-header { padding: 18px 22px !important; }
       #topics-list > * { padding-left: 22px !important; padding-right: 22px !important; }
-      #analytics-view, #timer-view, #routine-view, #about-view { padding-top: 8px; }
+      #analytics-view, #routine-view, #about-view { padding-top: 8px; }
       #analytics-view > *, #routine-view > *, #about-view > * {
         border-radius: 20px !important;
         box-shadow: 0 14px 40px rgba(0,0,0,.14);
       }
-      #timer-view { max-width: 760px; }
-      #timer-view > * { border-radius: 24px !important; }
       #toast-container { left: 260px !important; right: 24px !important; bottom: 24px !important; }
     }
 
@@ -356,6 +354,11 @@
 
     <!-- VIEW 1: Chapters (All or Single Subject) -->
     <div id="chapters-view" class="animate-fade-up">
+      <button onclick="navigateMain('pyqs')" class="w-full mb-3 p-4 rounded-2xl text-left bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/15 press-pop flex items-center gap-3">
+        <span class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center"><i data-lucide="file-text" class="w-6 h-6"></i></span>
+        <span class="flex-1"><span class="block text-sm font-extrabold">Previous Year Questions</span><span class="block text-[11px] text-indigo-100 mt-0.5">Explore papers by subject and year</span></span>
+        <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+      </button>
       <!-- Horizontal Subject Tabs (Auto-scrolls gently left <-> right) -->
       <nav id="subject-tabs-nav" class="subject-marquee-wrap mb-3 -mx-1 px-2 no-scrollbar">
         <div id="subject-tabs" class="flex items-center gap-1.5 min-w-max py-1"></div>
@@ -431,51 +434,24 @@
       </section>
     </div>
 
-    <!-- VIEW 3: Dedicated Timer Tab -->
-    <div id="timer-view" class="hidden animate-fade-up">
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col items-center text-center">
-        <!-- Mode Selector -->
-        <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 mb-4">
-          <button id="mode-focus" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">Focus 25m</button>
-          <button id="mode-long" class="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 transition">Deep 50m</button>
-          <button id="mode-break" class="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 transition">Break 5m</button>
-        </div>
 
-        <!-- Custom Timer Input -->
-        <div class="flex items-center gap-2 mb-5">
-          <input id="custom-timer-mins" type="number" min="1" max="240" placeholder="Custom min" class="w-28 px-3 py-1.5 rounded-xl text-xs font-semibold text-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 select-text" />
-          <button id="set-custom-timer-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 dark:bg-indigo-600/20 dark:text-indigo-300 text-white press-pop">Set</button>
-        </div>
-
-        <!-- Big Clock with Animated Circular Ring -->
-        <div class="relative w-52 h-52 flex items-center justify-center mb-5">
-          <svg class="w-52 h-52" viewBox="0 0 180 180">
-            <circle class="text-slate-100 dark:text-slate-800" stroke-width="10" stroke="currentColor" fill="transparent" r="78" cx="90" cy="90" />
-            <circle id="timer-ring" class="timer-ring-circle text-indigo-600 dark:text-indigo-500" stroke-width="10" stroke-linecap="round" stroke="currentColor" fill="transparent" r="78" cx="90" cy="90" stroke-dasharray="490.09" stroke-dashoffset="0" />
-          </svg>
-          <div class="absolute flex flex-col items-center">
-            <div id="timer-display" class="text-5xl font-black font-mono tracking-tight text-slate-900 dark:text-white">25:00</div>
-            <span id="timer-mode-label" class="text-[10px] font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mt-1">Focus</span>
-          </div>
-        </div>
-        <p id="timer-status-text" class="text-xs text-slate-500 dark:text-slate-400 mb-7">Stay focused on one chapter at a time.</p>
-
-        <!-- Controls -->
-        <div class="flex items-center gap-3 w-full max-w-xs justify-center">
-          <button id="timer-start" class="flex-1 inline-flex items-center justify-center gap-2 py-3.5 rounded-xl text-sm font-bold bg-indigo-600 active:bg-indigo-700 text-white shadow-sm transition active:scale-95">
-            <i data-lucide="play" class="w-4 h-4"></i> Start
-          </button>
-          <button id="timer-pause" class="hidden flex-1 inline-flex items-center justify-center gap-2 py-3.5 rounded-xl text-sm font-bold bg-amber-500 active:bg-amber-600 text-white shadow-sm transition active:scale-95">
-            <i data-lucide="pause" class="w-4 h-4"></i> Pause
-          </button>
-          <button id="timer-reset" class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700 text-slate-600 dark:text-slate-300 transition active:scale-95" title="Reset Timer">
-            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
+    <!-- VIEW 4: Previous Year Questions -->
+    <div id="pyqs-view" class="hidden space-y-3.5 animate-fade-up">
+      <section class="rounded-2xl p-4 bg-gradient-to-br from-indigo-600 to-violet-700 text-white shadow-lg">
+        <div class="flex items-center gap-2 text-indigo-100 text-[10px] font-extrabold uppercase tracking-widest"><i data-lucide="library" class="w-4 h-4"></i> HSLC Mate • Question Bank</div>
+        <h2 class="text-xl font-extrabold mt-2">Previous Year Questions</h2>
+        <p class="text-xs text-indigo-100 mt-1">Choose a subject and year. Questions will open directly here.</p>
+      </section>
+      <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 shadow-sm space-y-3">
+        <div><label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Select Subject</label><div id="pyq-subjects" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div></div>
+        <div class="flex items-center gap-2"><label for="pyq-year" class="text-xs font-bold text-slate-500">Year</label><select id="pyq-year" class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><option value="all">All available years</option><option value="2026">2026</option></select></div>
+        <input id="pyq-search" type="search" placeholder="Search questions..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 select-text">
+      </section>
+      <div id="pyq-paper-heading"></div>
+      <div id="pyq-question-list" class="space-y-2.5"></div>
     </div>
 
-    <!-- VIEW 4: Exam Routine & Countdowns -->
+    <!-- VIEW 3: Exam Routine & Countdowns -->
     <div id="routine-view" class="hidden space-y-3.5 animate-fade-up">
       <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
         <div class="flex items-center justify-between mb-3">
@@ -547,7 +523,7 @@
 
   <!-- Fixed Bottom App Navigation Bar (Sits safely above Android 3-Button / Gesture Bar) -->
   <nav class="android-bottom-bar fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 pt-2">
-    <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
+    <div class="max-w-lg mx-auto grid grid-cols-4 gap-1">
       <button id="nav-chapters" onclick="navigateMain('chapters')" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-indigo-600 dark:text-indigo-400 transition active:scale-95">
         <i data-lucide="book-open-check" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold">Chapters</span>
@@ -559,13 +535,6 @@
       <button id="nav-analytics" onclick="navigateMain('analytics')" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition active:scale-95">
         <i data-lucide="pie-chart" class="w-5 h-5"></i>
         <span class="text-[10px] font-semibold">Analytics</span>
-      </button>
-      <button id="nav-timer" onclick="navigateMain('timer')" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition active:scale-95">
-        <div class="relative">
-          <i data-lucide="timer" class="w-5 h-5"></i>
-          <span id="timer-active-dot" class="hidden absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500"></span>
-        </div>
-        <span id="nav-timer-label" class="text-[10px] font-semibold">Timer</span>
       </button>
       <button id="nav-about" onclick="navigateMain('about')" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition active:scale-95">
         <i data-lucide="user-circle-2" class="w-5 h-5"></i>
@@ -1007,7 +976,7 @@ Built with passion. Made for students.
 
       document.getElementById('chapters-view').classList.add('hidden');
       document.getElementById('analytics-view').classList.add('hidden');
-      document.getElementById('timer-view').classList.add('hidden');
+      document.getElementById('pyqs-view').classList.add('hidden');
       document.getElementById('routine-view').classList.add('hidden');
       document.getElementById('about-view').classList.add('hidden');
 
@@ -1022,6 +991,12 @@ Built with passion. Made for students.
         el.classList.remove('hidden', 'app-view-animate');
         void el.offsetWidth;
         el.classList.add('app-view-animate');
+      } else if (mainView === 'pyqs') {
+        const el = document.getElementById('pyqs-view');
+        el.classList.remove('hidden', 'app-view-animate');
+        void el.offsetWidth;
+        el.classList.add('app-view-animate');
+        renderPyqs();
       } else if (mainView === 'routine') {
         const el = document.getElementById('routine-view');
         el.classList.remove('hidden', 'app-view-animate');
@@ -1098,7 +1073,6 @@ Built with passion. Made for students.
       document.getElementById('nav-chapters').className = mainView === 'chapters' ? activeCls : inactiveCls;
       document.getElementById('nav-routine').className = mainView === 'routine' ? activeCls : inactiveCls;
       document.getElementById('nav-analytics').className = mainView === 'analytics' ? activeCls : inactiveCls;
-      document.getElementById('nav-timer').className = mainView === 'timer' ? activeCls : inactiveCls;
       document.getElementById('nav-about').className = mainView === 'about' ? activeCls : inactiveCls;
     }
 
@@ -1286,7 +1260,7 @@ Built with passion. Made for students.
       const pages = {
         app: `<section class="rounded-3xl border border-indigo-200/70 dark:border-indigo-500/30 bg-white dark:bg-slate-900 p-5 shadow-sm space-y-4"><div><p class="text-[10px] font-extrabold tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-300">The idea behind HSLC Mate</p><h2 class="text-xl font-extrabold mt-1">About the App</h2><p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 mt-3">HSLC Mate is a student-focused study organiser created to make everyday exam preparation easier to plan and track. It brings useful study tools into one simple dashboard, so students can see what they have covered, what still needs attention and how consistently they are working.</p></div><div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10"><h3 class="text-sm font-bold text-indigo-800 dark:text-indigo-200">Why it was created</h3><p class="text-sm leading-relaxed text-indigo-700 dark:text-indigo-200/90 mt-2">Preparing for an examination can feel confusing when chapters, revision, routines and study time are managed separately. HSLC Mate brings these everyday tasks together in one place. It is intended to support better organisation and steady habits — not to replace textbooks, teachers, classroom learning or a student's own effort.</p></div><div><h3 class="text-sm font-bold">How it works</h3><p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 mt-2">Choose a subject, mark topics as learned or revised, add your own chapter notes, follow the displayed routine and use the focus timer for dedicated study sessions. The progress overview turns your updates into a simple picture of your preparation.</p></div><div><h3 class="text-sm font-bold">A simple, personal experience</h3><p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 mt-2">The app is designed with a clean mobile-first interface, a desktop-friendly layout and a light/dark theme. Your tracker information is saved in the browser storage on the device you use. There is no account or sign-in step for using the tracker.</p></div><div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70"><p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300"><strong>Important:</strong> HSLC Mate is an organiser, not an official board website, result portal or source of guaranteed exam questions. Always check your school and official board announcements for the latest syllabus and examination information.</p></div><div class="p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 text-xs font-semibold text-indigo-700 dark:text-indigo-200">Simple tools. Clear progress. One step at a time.</div></section>`,
         developer: `<section class="rounded-3xl border border-violet-200/70 dark:border-violet-500/30 bg-white dark:bg-slate-900 p-5 shadow-sm"><p class="text-[10px] font-extrabold tracking-[0.2em] uppercase text-violet-600 dark:text-violet-300">The person behind the project</p><div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 mt-4"><img src="assets/profile.jpg" alt="Saidul Laskar" onerror="this.style.display='none';document.getElementById('about-dev-fallback').classList.remove('hidden');" class="w-24 h-24 rounded-3xl object-cover border-2 border-violet-400/50 shadow-lg"><div id="about-dev-fallback" class="hidden w-24 h-24 rounded-3xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white items-center justify-center text-2xl font-black">SL</div><div class="text-center sm:text-left"><h2 class="text-xl font-extrabold">Saidul Laskar</h2><p class="text-xs font-semibold text-violet-600 dark:text-violet-300 mt-1">Class X Student • Aspiring Developer • Assam, India</p><p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 mt-3">Hello! I'm Saidul, a Class X student from Assam who is curious about technology, design and the process of turning ideas into useful digital tools. I enjoy learning by experimenting, solving problems and building projects that have a practical purpose.</p></div></div><div class="mt-4 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300"><p>HSLC Mate grew from a familiar student need: keeping track of chapters, revision, study time and daily preparation without having to manage several separate tools. I wanted to build something straightforward that could help fellow students bring a little more structure to their study routine.</p><p>This project is also part of my own learning journey. I am still a learner, and building HSLC Mate gives me a chance to practise creativity, logical thinking, interface design and problem-solving while making something useful.</p><p>I don't see this as a finished journey. There is always something new to learn, improve and understand. Every thoughtful suggestion and every bit of feedback can help the project become better.</p></div><div class="mt-4 p-4 rounded-2xl bg-violet-50 dark:bg-violet-500/10"><p class="text-sm font-bold text-violet-800 dark:text-violet-200">A note from the developer</p><p class="text-sm leading-relaxed text-violet-700 dark:text-violet-200/90 mt-2">I made this with a student's perspective and a simple intention: make preparation feel more organised, one small step at a time. Thank you for trying HSLC Mate.</p></div><p class="inline-flex mt-4 px-4 py-2 rounded-full bg-violet-50 dark:bg-violet-500/10 text-violet-700 dark:text-violet-200 text-xs font-extrabold border border-violet-200 dark:border-violet-500/30">Built while learning. Made to be useful.</p></section>`,
-        features: `<section class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm"><p class="text-[10px] font-extrabold tracking-[0.2em] uppercase text-sky-600 dark:text-sky-300">A closer look</p><h2 class="text-xl font-extrabold mt-1">App Features</h2><p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 mt-3">Each tool is designed to support one part of your study routine. Use the features together or simply use the ones that are helpful to you.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4"><div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60"><i data-lucide="book-open-check" class="w-5 h-5 text-sky-500 mb-2"></i><p class="text-sm font-bold">Chapter & Syllabus Tracker</p><p class="text-xs leading-relaxed text-slate-500 mt-1">Browse subjects and chapters, then mark each topic as learned and/or revised. This helps you identify what you have completed and what deserves another look.</p></div><div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60"><i data-lucide="calendar-days" class="w-5 h-5 text-violet-500 mb-2"></i><p class="text-sm font-bold">Study Routine</p><p class="text-xs leading-relaxed text-slate-500 mt-1">Keep the displayed pre-final and HSLC routine dates and subjects in view, with a simple countdown for upcoming dates.</p></div><div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60"><i data-lucide="timer" class="w-5 h-5 text-emerald-500 mb-2"></i><p class="text-sm font-bold">Focus Timer</p><p class="text-xs leading-relaxed text-slate-500 mt-1">Choose a 25-minute focus session, a 50-minute deep-work session, a 5-minute break or set a custom timer from 1 to 240 minutes.</p></div><div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60"><i data-lucide="chart-no-axes-column-increasing" class="w-5 h-5 text-amber-500 mb-2"></i><p class="text-sm font-bold">Progress Analytics</p><p class="text-xs leading-relaxed text-slate-500 mt-1">Review your overall progress and subject-wise learned and revised counts to understand how your preparation is moving.</p></div><div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 sm:col-span-2"><i data-lucide="sticky-note" class="w-5 h-5 text-indigo-500 mb-2"></i><p class="text-sm font-bold">Personal Chapter Notes</p><p class="text-xs leading-relaxed text-slate-500 mt-1">Save your own reminders, formulas, key points or page references with a chapter, so useful details stay close to the topic.</p></div><div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60"><i data-lucide="palette" class="w-5 h-5 text-pink-500 mb-2"></i><p class="text-sm font-bold">Light & Dark Themes</p><p class="text-xs leading-relaxed text-slate-500 mt-1">Switch the appearance to match your preference and study environment.</p></div><div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60"><i data-lucide="smartphone" class="w-5 h-5 text-cyan-500 mb-2"></i><p class="text-sm font-bold">Mobile & Desktop Layout</p><p class="text-xs leading-relaxed text-slate-500 mt-1">Use a compact mobile interface or a wider desktop layout while keeping the same core study tools.</p></div></div><p class="text-xs leading-relaxed text-slate-500 mt-4">Progress and notes reflect the information you enter. For the most useful overview, update your tracker regularly.</p></section>`,
+        features: `<section class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm"><p class="text-[10px] font-extrabold tracking-[0.2em] uppercase text-sky-600 dark:text-sky-300">A closer look</p><h2 class="text-xl font-extrabold mt-1">App Features</h2><p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 mt-3">Each tool is designed to support one part of your study routine. Use the features together or simply use the ones that are helpful to you.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4"><div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60"><i data-lucide="book-open-check" class="w-5 h-5 text-sky-500 mb-2"></i><p class="text-sm font-bold">Chapter & Syllabus Tracker</p><p class="text-xs leading-relaxed text-slate-500 mt-1">Browse subjects and chapters, then mark each topic as learned and/or revised. This helps you identify what you have completed and what deserves another look.</p></div><div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60"><i data-lucide="calendar-days" class="w-5 h-5 text-violet-500 mb-2"></i><p class="text-sm font-bold">Study Routine</p><p class="text-xs leading-relaxed text-slate-500 mt-1">Keep the displayed pre-final and HSLC routine dates and subjects in view, with a simple countdown for upcoming dates.</p></div><div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60"><i data-lucide="chart-no-axes-column-increasing" class="w-5 h-5 text-amber-500 mb-2"></i><p class="text-sm font-bold">Progress Analytics</p><p class="text-xs leading-relaxed text-slate-500 mt-1">Review your overall progress and subject-wise learned and revised counts to understand how your preparation is moving.</p></div><div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 sm:col-span-2"><i data-lucide="sticky-note" class="w-5 h-5 text-indigo-500 mb-2"></i><p class="text-sm font-bold">Personal Chapter Notes</p><p class="text-xs leading-relaxed text-slate-500 mt-1">Save your own reminders, formulas, key points or page references with a chapter, so useful details stay close to the topic.</p></div><div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60"><i data-lucide="palette" class="w-5 h-5 text-pink-500 mb-2"></i><p class="text-sm font-bold">Light & Dark Themes</p><p class="text-xs leading-relaxed text-slate-500 mt-1">Switch the appearance to match your preference and study environment.</p></div><div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60"><i data-lucide="smartphone" class="w-5 h-5 text-cyan-500 mb-2"></i><p class="text-sm font-bold">Mobile & Desktop Layout</p><p class="text-xs leading-relaxed text-slate-500 mt-1">Use a compact mobile interface or a wider desktop layout while keeping the same core study tools.</p></div></div><p class="text-xs leading-relaxed text-slate-500 mt-4">Progress and notes reflect the information you enter. For the most useful overview, update your tracker regularly.</p></section>`,
         info: `<section class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm"><p class="text-[10px] font-extrabold tracking-[0.2em] uppercase text-emerald-600 dark:text-emerald-300">Technical & usage details</p><h2 class="text-xl font-extrabold mt-1">App Information</h2><p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 mt-3">A quick reference to what HSLC Mate is and how it handles your study information.</p><div class="mt-4 divide-y divide-slate-100 dark:divide-slate-800"><div class="py-3 flex justify-between gap-3"><span class="text-sm text-slate-500">App name</span><strong class="text-sm">HSLC Mate</strong></div><div class="py-3 flex justify-between gap-3"><span class="text-sm text-slate-500">Edition</span><strong class="text-sm">SEBA Class X</strong></div><div class="py-3 flex justify-between gap-3"><span class="text-sm text-slate-500">Version</span><strong class="text-sm">2.0</strong></div><div class="py-3 flex justify-between gap-3"><span class="text-sm text-slate-500">Storage</span><strong class="text-sm">Browser / device</strong></div><div class="py-3 flex justify-between gap-3"><span class="text-sm text-slate-500">Account</span><strong class="text-sm">Not required</strong></div><div class="py-3 flex justify-between gap-3"><span class="text-sm text-slate-500">Layout</span><strong class="text-sm">Mobile & desktop</strong></div></div><div class="mt-4 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10"><h3 class="text-sm font-bold text-emerald-800 dark:text-emerald-200">About your data</h3><p class="text-xs leading-relaxed text-emerald-700 dark:text-emerald-200/90 mt-2">Your chapter progress, theme preference and notes are saved in local browser storage on the device you use. They are not automatically synced to another device or browser. Clearing browser data, site data or storage may remove saved progress, so avoid clearing it if you want to keep your tracker information.</p></div><p class="text-xs leading-relaxed text-slate-500 mt-4">HSLC Mate is an independent student project and is not an official SEBA/ASSEB application. Please confirm important academic and examination updates with your school or official board sources.</p></section>`,
         message: `<section class="rounded-3xl border border-amber-200/70 dark:border-amber-500/30 bg-gradient-to-br from-white to-amber-50 dark:from-slate-900 dark:to-amber-950/30 p-6 shadow-sm text-center"><div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 dark:bg-amber-500/15 text-amber-600 dark:text-amber-300 flex items-center justify-center"><i data-lucide="heart-handshake" class="w-7 h-7"></i></div><p class="text-[10px] font-extrabold tracking-[0.2em] uppercase text-amber-600 dark:text-amber-300 mt-4">A note from one student to another</p><h2 class="text-xl font-extrabold mt-1">Dear Student,</h2><p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 mt-4">Every student's journey is different. Some topics take only a little time; others need patience and repeated practice. It is okay if your progress feels slow sometimes. What matters is that you keep trying, ask questions when you need help and return to the work one step at a time.</p><p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 mt-3">Use this app as a small helper, not as a source of pressure. Your tracker does not define your ability, and a percentage cannot measure your full effort or potential. Learn with understanding, revise regularly, take proper breaks and remember that asking a teacher or friend for help is a strength.</p><p class="text-sm font-extrabold text-amber-700 dark:text-amber-200 mt-5">One topic at a time. One day at a time. Keep moving forward.</p><p class="text-xs text-slate-500 mt-4">Wishing you confidence, consistency and the very best in your studies.</p><p class="text-xs font-bold text-slate-500 mt-5">— Team HSLC Mate</p></section>`
       };
@@ -1388,78 +1362,38 @@ Built with passion. Made for students.
       }
     }
 
-    // =========================================================
-    // 6. TIMER LOGIC
-    // =========================================================
-    let timerMode = 'focus';
-    let timeLeft = 25 * 60;
-    let totalDuration = 25 * 60;
-    let timerInterval = null;
-    let timerRunning = false;
-
-    function fmtTime(sec) {
-      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-    }
-
-    function updateTimerDisplay() {
-      const formatted = fmtTime(timeLeft);
-      document.getElementById('timer-display').textContent = formatted;
-      document.getElementById('nav-timer-label').textContent = timerRunning ? formatted : 'Timer';
-      document.getElementById('timer-active-dot').classList.toggle('hidden', !timerRunning);
-      const ring = document.getElementById('timer-ring');
-      if (ring) {
-        const circ = 490.09;
-        const progress = totalDuration > 0 ? timeLeft / totalDuration : 0;
-        ring.style.strokeDashoffset = circ * (1 - progress);
-      }
-      const modeLbl = document.getElementById('timer-mode-label');
-      if (modeLbl) modeLbl.textContent = timerMode === 'focus' ? 'Focus' : timerMode === 'long' ? 'Deep Work' : 'Break';
-    }
-
-    function setTimerMode(mode) {
-      pauseTimer();
-      timerMode = mode;
-      totalDuration = mode === 'focus' ? 25 * 60 : mode === 'long' ? 50 * 60 : 5 * 60;
-      timeLeft = totalDuration;
-      const status = { focus: 'Stay focused on one chapter at a time.', long: 'Deep 50-minute study block.', break: 'Take a short 5-minute break.' };
-      document.getElementById('timer-status-text').textContent = status[mode];
-      ['focus', 'long', 'break'].forEach(m => {
-        const el = document.getElementById(`mode-${m}`);
-        el.className = m === mode
-          ? 'px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition'
-          : 'px-4 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 transition';
-      });
-      updateTimerDisplay();
-    }
-
-    function startTimer() {
-      if (timerInterval) return;
-      timerRunning = true;
-      document.getElementById('timer-start').classList.add('hidden');
-      document.getElementById('timer-pause').classList.remove('hidden');
-      updateTimerDisplay();
-      timerInterval = setInterval(() => {
-        if (timeLeft > 0) {
-          timeLeft--;
-          updateTimerDisplay();
-        } else {
-          pauseTimer();
-          showToast(timerMode === 'break' ? 'Break finished!' : 'Session completed!');
-          setTimerMode(timerMode === 'break' ? 'focus' : 'break');
-        }
-      }, 1000);
-    }
-
-    function pauseTimer() {
-      timerRunning = false;
-      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-      document.getElementById('timer-start').classList.remove('hidden');
-      document.getElementById('timer-pause').classList.add('hidden');
-      updateTimerDisplay();
-    }
 
     // =========================================================
-    // 7. INIT
+    // PYQ BANK — Future question papers are added here.
+    // Each paper: {subject, year, title, sections:[{title, questions:[]}]}
+    // =========================================================
+    const PYQ_SUBJECTS = [
+      ['science','General Science','flask-conical'],
+      ['maths','General Mathematics','calculator'],
+      ['social','Social Science','globe'],
+      ['english','English','languages'],
+      ['bengali','Bengali (MIL)','book-a'],
+      ['computer','Computer Science (E)','cpu']
+    ];
+    const PYQ_PAPERS = [];
+    let pyqSubject = 'science';
+    function renderPyqs(){
+      const box=document.getElementById('pyq-subjects');
+      box.innerHTML=PYQ_SUBJECTS.map(([id,name,icon])=>'<button onclick="selectPyqSubject(\''+id+'\')" class="px-2.5 py-3 rounded-xl border text-left flex items-center gap-2 text-xs font-bold '+(pyqSubject===id?'bg-indigo-600 text-white border-indigo-600':'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300')+'"><i data-lucide="'+icon+'" class="w-4 h-4"></i><span>'+name+'</span></button>').join('');
+      const year=document.getElementById('pyq-year').value;
+      const query=document.getElementById('pyq-search').value.trim().toLowerCase();
+      const papers=PYQ_PAPERS.filter(p=>p.subject===pyqSubject&&(year==='all'||String(p.year)===year));
+      const heading=document.getElementById('pyq-paper-heading'), list=document.getElementById('pyq-question-list');
+      if(!papers.length){heading.innerHTML='';list.innerHTML='<div class="p-8 rounded-2xl text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><i data-lucide="file-search" class="w-8 h-8 mx-auto text-slate-400"></i><p class="text-sm font-bold mt-3">No paper added yet</p><p class="text-xs text-slate-500 mt-1">This subject section is ready. Questions will appear here when its paper data is added.</p></div>';lucide.createIcons();return;}
+      heading.innerHTML='';let out='';
+      papers.forEach(p=>{heading.innerHTML+='<div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 mb-2"><p class="text-sm font-extrabold">'+p.year+' • '+p.title+'</p><p class="text-[10px] text-slate-500 mt-1">'+(p.code||'')+' • '+(p.language||'English')+' • '+(p.fullMarks||'')+' Marks</p></div>';
+        (p.sections||[]).forEach(s=>{const qs=(s.questions||[]).filter(q=>JSON.stringify(q).toLowerCase().includes(query));if(!qs.length)return;out+='<h3 class="text-sm font-extrabold px-1 pt-2">'+s.title+'</h3>';qs.forEach(q=>{out+='<article class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm"><div class="flex justify-between text-xs font-extrabold text-indigo-600 dark:text-indigo-400 mb-2"><span>Question '+q.number+'</span><span>'+(q.marks||'')+'</span></div><p class="text-sm leading-relaxed">'+q.text+'</p>'+(q.options?'<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">'+q.options.map(o=>'<div class="p-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">'+o+'</div>').join('')+'</div>':'')+(q.diagram?'<div class="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-center">'+q.diagram+'</div>':'')+(q.or?'<div class="mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-500/10 border-l-4 border-amber-400"><b class="text-[10px] text-amber-700 dark:text-amber-300">OR</b><p class="text-sm mt-1">'+q.or+'</p></div>':'')+'</article>';});});
+      list.innerHTML=out||'<div class="p-8 text-center text-xs text-slate-500 rounded-2xl bg-white dark:bg-slate-900">No questions match your search.</div>';lucide.createIcons();
+    }
+    function selectPyqSubject(id){pyqSubject=id;renderPyqs();}
+
+    // =========================================================
+    // 6. INIT
     // =========================================================
     let tabScrollDir = 1;
     let tabScrollPaused = false;
@@ -1512,6 +1446,8 @@ Built with passion. Made for students.
         lucide.createIcons();
       });
 
+      document.getElementById('pyq-year').addEventListener('change', renderPyqs);
+      document.getElementById('pyq-search').addEventListener('input', renderPyqs);
       document.getElementById('search-input').addEventListener('input', (e) => {
         searchQuery = e.target.value;
         renderTopicsView();
@@ -1551,29 +1487,7 @@ Built with passion. Made for students.
         closeNotes(false);
       });
 
-      document.getElementById('mode-focus').addEventListener('click', () => setTimerMode('focus'));
-      document.getElementById('mode-long').addEventListener('click', () => setTimerMode('long'));
-      document.getElementById('mode-break').addEventListener('click', () => setTimerMode('break'));
-      document.getElementById('set-custom-timer-btn').addEventListener('click', () => {
-        const val = parseInt(document.getElementById('custom-timer-mins').value, 10);
-        if (!val || val < 1 || val > 240) {
-          showToast('Enter minutes between 1 and 240', 'error');
-          return;
-        }
-        pauseTimer();
-        timerMode = 'custom';
-        totalDuration = val * 60;
-        timeLeft = totalDuration;
-        document.getElementById('timer-status-text').textContent = `Custom ${val}-minute focus session.`;
-        ['focus', 'long', 'break'].forEach(m => {
-          document.getElementById(`mode-${m}`).className = 'px-3.5 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 transition';
-        });
-        updateTimerDisplay();
-        showToast(`Timer set to ${val} min!`);
-      });
-      document.getElementById('timer-start').addEventListener('click', startTimer);
-      document.getElementById('timer-pause').addEventListener('click', pauseTimer);
-      document.getElementById('timer-reset').addEventListener('click', () => setTimerMode(timerMode));
+
     });
   </script>
 </body>
