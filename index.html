@@ -1310,7 +1310,18 @@ Built with passion. Made for students.
       } else {
         haptic(10);
       }
-      renderAll();
+      // Update only the chapter content and progress figures.
+      // Avoid re-rendering the whole app view, which can make the page jump.
+      const overall = calcStats(getAllTopicsFlat());
+      const badge = document.getElementById('header-pct-badge');
+      if (badge) badge.textContent = `${overall.pct}% Done`;
+      const liveBar = document.getElementById('header-live-bar');
+      if (liveBar) liveBar.style.width = `${overall.pct}%`;
+      const streakBadge = document.getElementById('header-streak-badge');
+      if (streakBadge) streakBadge.textContent = `🔥 ${getStreak()}d`;
+      renderKpiStrip();
+      renderTopicsView();
+      lucide.createIcons();
     }
 
     function openNotes(subjectId, topicId) {
