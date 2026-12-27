@@ -1276,6 +1276,7 @@ Built with passion. Made for students.
     // =========================================================
     function navigateMain(view) {
       if (mainView === view) return;
+      if (view === 'about') aboutSection = 'home';
       mainView = view;
       pushNavState(mainView, activeSubject, false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
