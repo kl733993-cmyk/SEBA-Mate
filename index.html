@@ -1,317 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10121b">
-  <title>SEBA Mate — Your HSLC Study Companion</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020">
+<meta name="description" content="SEBA Mate — your personal HSLC study planner, progress tracker, notes and focus timer.">
+<title>SEBA Mate — HSLC Study Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <div class="app-shell">
-
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-icon">S</div>
-      <div>
-        <h2>SEBA Mate</h2>
-        <span>YOUR STUDY SPACE</span>
-      </div>
-    </div>
-
-    <div class="nav-label">WORKSPACE</div>
-    <nav class="side-nav">
-      <button class="nav-item active" data-page="dashboard"><span>◫</span> Dashboard</button>
-      <button class="nav-item" data-page="subjects"><span>▤</span> My Subjects</button>
-      <button class="nav-item" data-page="planner"><span>▦</span> Study Planner</button>
-      <button class="nav-item" data-page="notes"><span>▧</span> My Notes</button>
-      <button class="nav-item" data-page="focus"><span>◷</span> Focus Timer</button>
-    </nav>
-
-    <div class="nav-label">PERSONAL</div>
-    <nav class="side-nav">
-      <button class="nav-item" data-page="analytics"><span>◩</span> My Progress</button>
-      <button class="nav-item" data-page="about"><span>♡</span> About Developer</button>
-      <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
-    </nav>
-
-    <div class="sidebar-bottom">
-      <div class="mini-profile">
-        <img src="assets/profile.jpg" alt="Profile">
-        <div>
-          <strong>Student Workspace</strong>
-          <small>HSLC Preparation</small>
-        </div>
-      </div>
-      <p>Made with passion for students.</p>
-    </div>
-  </aside>
-
-  <main class="main-content">
-    <header class="topbar">
-      <div class="mobile-brand">
-        <div class="brand-icon">S</div>
-        <strong>SEBA Mate</strong>
-      </div>
-      <div class="breadcrumb" id="breadcrumb">Workspace / Dashboard</div>
-      <div class="top-actions">
-        <span class="today-label" id="todayLabel"></span>
-        <button class="icon-button" id="themeToggle" title="Toggle theme">☼</button>
-      </div>
-    </header>
-
-    <div class="page-container">
-
-      <!-- DASHBOARD -->
-      <section class="page active" id="page-dashboard">
-        <div class="welcome-row">
-          <div>
-            <div class="eyebrow">YOUR PERSONAL STUDY SPACE</div>
-            <h1>Let's make today <span>count.</span></h1>
-            <p class="muted">Every small step brings you closer to your goal.</p>
-          </div>
-          <div class="date-card">
-            <span>YOUR STUDY DAY</span>
-            <strong id="fullDate">Today</strong>
-          </div>
-        </div>
-
-        <div class="hero-card">
-          <div class="hero-content">
-            <span class="hero-tag">HSLC PREPARATION</span>
-            <h2>Your future is built<br>one chapter at a time.</h2>
-            <p>Stay consistent. Track your progress. Keep moving forward.</p>
-            <button class="primary-button" data-goto="subjects">Explore Subjects <span>→</span></button>
-          </div>
-          <div class="hero-decoration">S</div>
-        </div>
-
-        <div class="section-heading">
-          <div>
-            <h2>Overview</h2>
-            <p>Your preparation at a glance.</p>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-top"><span>Total Subjects</span><span class="stat-icon purple">▤</span></div>
-            <strong id="totalSubjects">6</strong>
-            <small>Core learning areas</small>
-          </div>
-          <div class="stat-card">
-            <div class="stat-top"><span>Completed Chapters</span><span class="stat-icon green">✓</span></div>
-            <strong id="completedChapters">0</strong>
-            <small>Keep up the momentum</small>
-          </div>
-          <div class="stat-card">
-            <div class="stat-top"><span>Study Tasks</span><span class="stat-icon orange">▦</span></div>
-            <strong id="pendingTasks">0</strong>
-            <small>Tasks remaining</small>
-          </div>
-          <div class="stat-card">
-            <div class="stat-top"><span>Focus Time</span><span class="stat-icon blue">◷</span></div>
-            <strong id="focusHours">0h</strong>
-            <small>Total recorded sessions</small>
-          </div>
-        </div>
-
-        <div class="dashboard-grid">
-          <div class="panel">
-            <div class="panel-heading">
-              <div><h3>Subject Progress</h3><p>Track your chapter completion.</p></div>
-              <button class="text-button" data-goto="subjects">View all →</button>
-            </div>
-            <div id="dashboardSubjects" class="progress-list"></div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-heading">
-              <div><h3>Today's Tasks</h3><p>Your study checklist.</p></div>
-              <button class="text-button" data-goto="planner">Manage →</button>
-            </div>
-            <div id="dashboardTasks" class="task-list"></div>
-          </div>
-        </div>
-
-        <div class="quote-card">
-          <span>✦ DAILY REMINDER</span>
-          <p>"Success is the sum of small efforts, repeated day in and day out."</p>
-        </div>
-      </section>
-
-      <!-- SUBJECTS -->
-      <section class="page" id="page-subjects">
-        <div class="page-heading">
-          <div><div class="eyebrow">YOUR LEARNING LIBRARY</div><h1>My Subjects</h1><p class="muted">Manage your subjects and chapter progress.</p></div>
-        </div>
-        <div class="subject-summary" id="subjectSummary"></div>
-        <div class="subject-grid" id="subjectGrid"></div>
-      </section>
-
-      <!-- PLANNER -->
-      <section class="page" id="page-planner">
-        <div class="page-heading">
-          <div><div class="eyebrow">STAY ORGANIZED</div><h1>Study Planner</h1><p class="muted">Plan your work and complete it on time.</p></div>
-        </div>
-        <div class="panel form-panel">
-          <h3>Create a study task</h3>
-          <form id="taskForm" class="inline-form">
-            <input id="taskTitle" type="text" placeholder="What do you need to study?" required maxlength="100">
-            <select id="taskSubject">
-              <option value="">General</option>
-              <option>English</option><option>General Mathematics</option>
-              <option>General Science</option><option>Social Science</option>
-              <option>Bengali MIL</option><option>Computer Science</option>
-            </select>
-            <input id="taskDate" type="date" required>
-            <button class="primary-button" type="submit">+ Add Task</button>
-          </form>
-        </div>
-        <div class="panel">
-          <div class="panel-heading"><div><h3>Your Tasks</h3><p>Check off tasks as you complete them.</p></div></div>
-          <div id="allTasks" class="task-list"></div>
-        </div>
-      </section>
-
-      <!-- NOTES -->
-      <section class="page" id="page-notes">
-        <div class="page-heading">
-          <div><div class="eyebrow">YOUR PERSONAL KNOWLEDGE BASE</div><h1>My Notes</h1><p class="muted">Save important ideas, formulas and revision points.</p></div>
-        </div>
-        <div class="panel">
-          <form id="noteForm" class="note-form">
-            <input id="noteTitle" type="text" placeholder="Note title" required maxlength="100">
-            <select id="noteSubject">
-              <option>General</option><option>English</option>
-              <option>General Mathematics</option><option>General Science</option>
-              <option>Social Science</option><option>Bengali MIL</option>
-              <option>Computer Science</option>
-            </select>
-            <textarea id="noteContent" rows="5" placeholder="Write your notes here..." required></textarea>
-            <button class="primary-button" type="submit">Save Note</button>
-          </form>
-        </div>
-        <div class="section-heading"><div><h2>Saved Notes</h2><p>Your notes are stored on this device.</p></div></div>
-        <div class="notes-grid" id="notesGrid"></div>
-      </section>
-
-      <!-- FOCUS -->
-      <section class="page" id="page-focus">
-        <div class="page-heading">
-          <div><div class="eyebrow">DEEP WORK MODE</div><h1>Focus Timer</h1><p class="muted">One task. One session. No distractions.</p></div>
-        </div>
-        <div class="focus-layout">
-          <div class="panel timer-panel">
-            <span class="eyebrow">POMODORO SESSION</span>
-            <div class="timer-circle">
-              <div>
-                <strong id="timerDisplay">25:00</strong>
-                <span id="timerStatus">READY TO FOCUS</span>
-              </div>
-            </div>
-            <div class="timer-presets">
-              <button class="preset active" data-minutes="25">25 min</button>
-              <button class="preset" data-minutes="45">45 min</button>
-              <button class="preset" data-minutes="60">60 min</button>
-            </div>
-            <div class="timer-controls">
-              <button class="primary-button" id="startTimer">Start Focus</button>
-              <button class="secondary-button" id="resetTimer">Reset</button>
-            </div>
-            <p class="muted timer-tip">Tip: Keep your phone away and focus on one chapter.</p>
-          </div>
-          <div class="panel focus-info">
-            <h3>Your Focus Record</h3>
-            <div class="focus-record"><span>Total focus sessions</span><strong id="sessionCount">0</strong></div>
-            <div class="focus-record"><span>Total focus minutes</span><strong id="sessionMinutes">0</strong></div>
-            <div class="focus-record"><span>Completed today</span><strong id="todayMinutes">0 min</strong></div>
-            <div class="tip-box"><strong>Remember</strong><p>Consistency beats intensity. A focused 25-minute session is better than hours of distracted studying.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ANALYTICS -->
-      <section class="page" id="page-analytics">
-        <div class="page-heading">
-          <div><div class="eyebrow">YOUR JOURNEY</div><h1>My Progress</h1><p class="muted">See how far you have come.</p></div>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-card"><span>Overall Completion</span><strong id="analyticsProgress">0%</strong><small>Across all subjects</small></div>
-          <div class="stat-card"><span>Chapters Completed</span><strong id="analyticsChapters">0</strong><small>Learning milestones</small></div>
-          <div class="stat-card"><span>Tasks Completed</span><strong id="analyticsTasks">0</strong><small>Planner achievements</small></div>
-          <div class="stat-card"><span>Focus Sessions</span><strong id="analyticsSessions">0</strong><small>Deep work sessions</small></div>
-        </div>
-        <div class="panel">
-          <div class="panel-heading"><div><h3>Subject-wise performance</h3><p>Completion based on your chapter tracker.</p></div></div>
-          <div id="analyticsSubjects" class="progress-list"></div>
-        </div>
-      </section>
-
-      <!-- ABOUT -->
-      <section class="page" id="page-about">
-        <div class="page-heading">
-          <div><div class="eyebrow">THE STORY BEHIND THE PROJECT</div><h1>About SEBA Mate</h1><p class="muted">A student-focused project built with purpose.</p></div>
-        </div>
-        <div class="about-hero">
-          <div class="about-logo">S</div>
-          <h2>Learning deserves better tools.</h2>
-          <p>SEBA Mate is designed to make exam preparation more organized, focused and accessible.</p>
-        </div>
-        <div class="panel developer-card">
-          <img src="assets/profile.jpg" alt="Saidul Laskar" class="developer-photo">
-          <div class="developer-info">
-            <span class="eyebrow">MEET THE DEVELOPER</span>
-            <h2>Saidul Laskar</h2>
-            <p class="developer-role">Creator of SEBA Mate</p>
-            <p>I believe meaningful ideas don't need a big company or expensive resources to become real. With curiosity, dedication and a passion for technology, I created SEBA Mate to make learning more organized and student-friendly.</p>
-            <p>This project represents a simple vision: build useful things, keep learning, and make technology accessible to everyone.</p>
-            <div class="developer-sign">Dream big. Learn consistently. Build something extraordinary.</div>
-          </div>
-        </div>
-        <div class="about-values">
-          <div class="panel"><strong>01 / Purpose</strong><h3>Student First</h3><p>Designed around the everyday needs of students.</p></div>
-          <div class="panel"><strong>02 / Privacy</strong><h3>Your Data, Your Device</h3><p>Your study information stays in your browser.</p></div>
-          <div class="panel"><strong>03 / Vision</strong><h3>Keep Improving</h3><p>Built with the belief that learning tools can always get better.</p></div>
-        </div>
-      </section>
-
-      <!-- SETTINGS -->
-      <section class="page" id="page-settings">
-        <div class="page-heading">
-          <div><div class="eyebrow">PERSONALIZE YOUR SPACE</div><h1>Settings</h1><p class="muted">Manage your preferences and local data.</p></div>
-        </div>
-        <div class="panel settings-panel">
-          <h3>Appearance</h3>
-          <div class="setting-row"><div><strong>Dark mode</strong><p>Switch between dark and light appearance.</p></div><button class="secondary-button" id="settingsTheme">Toggle Theme</button></div>
-          <div class="divider"></div>
-          <h3>Data management</h3>
-          <div class="setting-row"><div><strong>Export your data</strong><p>Download a backup of your subjects, tasks and notes.</p></div><button class="primary-button" id="exportData">Export Backup</button></div>
-          <div class="setting-row"><div><strong>Restore backup</strong><p>Restore your saved SEBA Mate backup file.</p></div><button class="secondary-button" id="importButton">Import Backup</button><input type="file" id="importFile" accept=".json" hidden></div>
-          <div class="setting-row danger-row"><div><strong>Reset all data</strong><p>Delete all locally saved progress and notes.</p></div><button class="danger-button" id="resetData">Reset Data</button></div>
-        </div>
-        <p class="storage-note">SEBA Mate stores your information in this browser using LocalStorage. Clearing browser data may erase your progress. Export backups regularly.</p>
-      </section>
-
-      <footer class="app-footer">SEBA Mate <span>•</span> Built for better learning <span>•</span> 2026</footer>
-    </div>
-  </main>
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#" data-page="dashboard"><span class="brand-mark">S</span><span><b>SEBA Mate</b><small>YOUR STUDY SPACE</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <nav class="side-nav">
+    <button class="nav-link active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+    <button class="nav-link" data-page="subjects"><span>▦</span> My Subjects</button>
+    <button class="nav-link" data-page="planner"><span>☷</span> Study Planner</button>
+    <button class="nav-link" data-page="notes"><span>▤</span> My Notes</button>
+    <button class="nav-link" data-page="focus"><span>◷</span> Focus Timer</button>
+    <button class="nav-link" data-page="progress"><span>▥</span> My Progress</button>
+  </nav>
+  <div class="side-label side-bottom-label">PERSONAL</div>
+  <nav class="side-nav"><button class="nav-link" data-page="about"><span>ⓘ</span> About Developer</button><button class="nav-link" data-page="settings"><span>⚙</span> Settings</button></nav>
+  <div class="sidebar-foot"><div class="mini-avatar">SM</div><div><b>HSLC 2027</b><small>One day at a time.</small></div><span class="online-dot"></span></div>
+</aside>
+<main class="main-area">
+<header class="topbar"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button><div class="crumb"><span>Workspace</span><b id="pageCrumb">Dashboard</b></div><div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☼</button><button class="top-avatar" data-page="about" title="About developer">S</button></div></header>
+<div class="page-wrap">
+<section class="page active" id="page-dashboard">
+  <div class="welcome-row"><div><div class="eyebrow">YOUR PERSONAL STUDY COMMAND CENTRE</div><h1>Let's make today <span>count.</span></h1><p class="subtext">Small progress every day adds up to big results.</p></div><div class="date-chip" id="fullDate"></div></div>
+  <div class="hero-card"><div class="hero-copy"><span class="hero-tag">HSLC 2027 • YOUR JOURNEY</span><h2>Stay consistent.<br>Trust your progress.</h2><p>Your next chapter starts with one focused session.</p><button class="primary-btn" data-page="focus">Start focusing <span>↗</span></button></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="book-emoji">📚</div><div class="spark spark-a">✦</div><div class="spark spark-b">✧</div></div></div>
+  <div class="section-head"><div><h2>Your overview</h2><p>A quick look at your study activity.</p></div></div>
+  <div class="stats-grid">
+    <article class="stat-card"><div class="stat-top"><span>Subjects</span><span class="stat-icon purple">▦</span></div><strong id="statSubjects">6</strong><small>In your study list</small></article>
+    <article class="stat-card"><div class="stat-top"><span>Chapters done</span><span class="stat-icon green">✓</span></div><strong id="statChapters">0</strong><small id="chapterHint">Keep moving forward</small></article>
+    <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon orange">☑</span></div><strong id="statTasks">0</strong><small>All-time completed</small></article>
+    <article class="stat-card"><div class="stat-top"><span>Focus time</span><span class="stat-icon blue">◷</span></div><strong id="statFocus">0m</strong><small>Total focused time</small></article>
+  </div>
+  <div class="dashboard-grid"><div class="panel"><div class="panel-head"><div><h3>Subject progress</h3><p>Track chapters across your subjects.</p></div><button class="text-btn" data-page="subjects">View all ↗</button></div><div id="dashboardSubjects" class="progress-list"></div></div>
+  <div class="panel"><div class="panel-head"><div><h3>Today's plan</h3><p>Your tasks for today.</p></div><button class="text-btn" data-page="planner">Open planner ↗</button></div><div id="todayTasks" class="task-preview"></div></div></div>
+</section>
+<section class="page" id="page-subjects"><div class="page-title-row"><div><div class="eyebrow">YOUR LEARNING MAP</div><h1>My Subjects</h1><p class="subtext">Add chapters and mark them complete as you learn.</p></div><button class="primary-btn" id="addSubjectBtn">＋ Add subject</button></div><div class="subject-summary" id="subjectSummary"></div><div class="subject-grid" id="subjectGrid"></div></section>
+<section class="page" id="page-planner"><div class="page-title-row"><div><div class="eyebrow">PLAN IT. DO IT.</div><h1>Study Planner</h1><p class="subtext">Turn your goals into small, achievable tasks.</p></div></div><div class="panel form-panel"><form id="taskForm" class="inline-form"><label>Task title<input id="taskTitle" maxlength="100" placeholder="e.g. Revise Chapter 2" required></label><label>Subject<select id="taskSubject"></select></label><label>Due date<input id="taskDate" type="date" required></label><button class="primary-btn" type="submit">＋ Add task</button></form></div><div class="filter-row"><div><button class="filter-btn active" data-filter="all">All tasks</button><button class="filter-btn" data-filter="pending">Pending</button><button class="filter-btn" data-filter="done">Completed</button></div><span id="taskCount" class="muted"></span></div><div id="taskList" class="task-list"></div></section>
+<section class="page" id="page-notes"><div class="page-title-row"><div><div class="eyebrow">SAVE WHAT MATTERS</div><h1>My Notes</h1><p class="subtext">Keep useful definitions, formulas and reminders in one place.</p></div></div><div class="panel note-composer"><form id="noteForm"><input id="noteTitle" maxlength="100" placeholder="Note title" required><textarea id="noteBody" rows="4" maxlength="5000" placeholder="Write your note here..." required></textarea><div class="composer-foot"><select id="noteSubject"></select><button class="primary-btn" type="submit">Save note ↗</button></div></form></div><div id="notesGrid" class="notes-grid"></div></section>
+<section class="page" id="page-focus"><div class="focus-intro"><div class="eyebrow">ONE THING AT A TIME</div><h1>Focus on your goal.</h1><p class="subtext">Silence distractions. Give your best to this session.</p></div><div class="focus-card"><div class="focus-mode"><button class="mode-btn active" data-minutes="25">Focus 25</button><button class="mode-btn" data-minutes="45">Deep work 45</button><button class="mode-btn" data-minutes="60">Long session 60</button></div><div class="timer-ring" id="timerRing"><div><strong id="timerDisplay">25:00</strong><span id="timerStatus">READY TO FOCUS</span></div></div><div class="timer-actions"><button class="primary-btn" id="timerStart">Start session</button><button class="secondary-btn" id="timerReset">Reset</button></div><p class="focus-tip">✦ Take a short break after a focused session. You earned it.</p></div><div class="focus-today panel"><div><h3>Focus total</h3><p>Completed sessions saved on this device.</p></div><strong id="focusTotal">0 minutes</strong></div></section>
+<section class="page" id="page-progress"><div class="eyebrow">YOUR EFFORT, VISUALISED</div><h1>My Progress</h1><p class="subtext">Every completed chapter is a step forward.</p><div class="progress-overview" id="progressOverview"></div><div class="panel"><div class="panel-head"><div><h3>Progress by subject</h3><p>Based on chapters you have added.</p></div></div><div id="progressSubjects" class="progress-list"></div></div></section>
+<section class="page" id="page-about"><div class="eyebrow">THE PERSON BEHIND THE PROJECT</div><h1>About SEBA Mate</h1><div class="about-card panel"><img src="assets/profile.jpg" alt="Saidul Laskar" onerror="this.style.display='none'"><div><span class="hero-tag">BUILT WITH PURPOSE</span><h2>Hi, I'm Saidul Laskar.</h2><p>SEBA Mate is a simple, personal study companion made to help students organise subjects, plan tasks, save notes and stay focused while preparing for HSLC.</p><p class="muted">Designed to keep your study routine clear, calm and consistent.</p><div class="about-pills"><span>Student-focused</span><span>Offline-first</span><span>Made in Assam</span></div></div></div></section>
+<section class="page" id="page-settings"><div class="eyebrow">YOUR SPACE, YOUR CONTROL</div><h1>Settings</h1><p class="subtext">Manage appearance and protect your study data.</p><div class="settings-list"><div class="setting-row"><div><b>Appearance</b><p>Switch between dark and light mode.</p></div><button class="secondary-btn" id="settingsTheme">Toggle theme</button></div><div class="setting-row"><div><b>Export backup</b><p>Download your subjects, tasks and notes as a JSON file.</p></div><button class="secondary-btn" id="exportBtn">Export data ↓</button></div><div class="setting-row"><div><b>Restore backup</b><p>Import a previously exported SEBA Mate backup.</p></div><label class="secondary-btn file-btn">Choose file<input id="importFile" type="file" accept=".json,application/json" hidden></label></div><div class="setting-row danger-row"><div><b>Reset all data</b><p>Delete locally saved study data from this browser.</p></div><button class="danger-btn" id="resetBtn">Reset data</button></div></div><p class="privacy-note">🔒 Your data stays in this browser on this device. SEBA Mate does not send your study data to a server.</p></section>
 </div>
-
-<nav class="mobile-nav">
-  <button class="active" data-page="dashboard"><span>◫</span><small>Home</small></button>
-  <button data-page="subjects"><span>▤</span><small>Subjects</small></button>
-  <button data-page="planner"><span>▦</span><small>Planner</small></button>
-  <button data-page="focus"><span>◷</span><small>Focus</small></button>
-  <button data-page="settings"><span>⚙</span><small>Settings</small></button>
-</nav>
-
-<div class="toast" id="toast"></div>
-
+<footer class="footer">SEBA Mate <span>•</span> Made for focused learning <span>•</span> 4.0</footer>
+</main>
+</div>
+<div class="mobile-dock"><button class="active" data-page="dashboard">⌂<small>Home</small></button><button data-page="subjects">▦<small>Subjects</small></button><button data-page="planner">☷<small>Planner</small></button><button data-page="focus">◷<small>Focus</small></button><button data-page="settings">⚙<small>Settings</small></button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="chapterDialog" class="app-dialog"><form method="dialog" id="chapterForm"><div class="dialog-head"><div><span class="eyebrow">SUBJECT CONTENT</span><h3 id="chapterDialogTitle">Manage chapters</h3></div><button class="icon-btn close-dialog" aria-label="Close">×</button></div><div id="chapterItems" class="chapter-items"></div><label class="dialog-label">Add a chapter<input id="chapterInput" maxlength="120" placeholder="Enter chapter name"></label><div class="dialog-actions"><button class="secondary-btn close-dialog" type="button">Close</button><button class="primary-btn" id="chapterAdd" type="button">Add chapter</button></div></form></dialog>
+<dialog id="subjectDialog" class="app-dialog"><form method="dialog" id="subjectForm"><div class="dialog-head"><h3>Add a subject</h3><button class="icon-btn close-dialog" aria-label="Close">×</button></div><label class="dialog-label">Subject name<input id="newSubjectName" maxlength="60" placeholder="e.g. Mathematics" required></label><div class="dialog-actions"><button class="secondary-btn close-dialog" type="button">Cancel</button><button class="primary-btn" type="submit">Add subject</button></div></form></dialog>
 <script src="script.js"></script>
-</body>
-</html>
+</body></html>
