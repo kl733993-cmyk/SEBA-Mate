@@ -237,7 +237,7 @@ function togglePyqSolution(id){const panel=document.getElementById('solution-'+i
 function renderScience2026Paper(){
  const root=document.getElementById('pyq-paper-content');
  const sectionA=science2026A.map((q,i)=>{
-  const opts=q[1].map(o=>{const m=o.match(/^\\(([a-d])\\)\\s*(.*)$/i);return m?'<div class="paper-opt"><span class="opt-letter">'+m[1].toUpperCase()+'</span><span>'+m[2]+'</span></div>':'<div class="paper-opt">'+o+'</div>';}).join('');
+  const opts=q[1].map(o=>{const m=o.match(/^\(([a-d])\)\s*(.*)$/i);return m?'<div class="paper-opt"><span class="opt-letter">'+m[1].toUpperCase()+'</span><span>'+m[2]+'</span></div>':'<div class="paper-opt">'+o+'</div>';}).join('');
   return '<article class="paper-q"><div class="paper-meta"><span>Q'+(i+1)+'</span><span>1 Mark</span></div><div class="paper-stem">'+q[0]+'</div>'+(q[2]?'<div class="paper-diagram">'+scienceSvg[q[2]]+'</div>':'')+'<div class="paper-opts">'+opts+'</div><button class="solution-toggle" onclick="togglePyqSolution(\'mcq-'+i+'\')">Show answer & explanation</button><div id="solution-mcq-'+i+'" class="solution-body hidden"><strong>Correct answer:</strong> '+science2026Answers[i]+'</div></article>';
  }).join('');
  const sectionB=science2026B.map((q,i)=>{
