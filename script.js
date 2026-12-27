@@ -328,12 +328,36 @@ function spawnConfetti() {
 function renderAll() {
   updateNavStates();
   const overall = calcStats(getAllTopicsFlat());
+
+  // Mobile header badges
   const badge = document.getElementById('header-pct-badge');
   if (badge) badge.textContent = `${overall.pct}% Done`;
   const liveBar = document.getElementById('header-live-bar');
   if (liveBar) liveBar.style.width = `${overall.pct}%`;
   const streakBadge = document.getElementById('header-streak-badge');
   if (streakBadge) streakBadge.textContent = `🔥 ${getStreak()}d`;
+
+  // PC Sidebar & Top Bar badges
+  const pcSidebarPct = document.getElementById('pc-sidebar-pct');
+  if (pcSidebarPct) pcSidebarPct.textContent = `${overall.pct}%`;
+  const pcSidebarBar = document.getElementById('pc-sidebar-bar');
+  if (pcSidebarBar) pcSidebarBar.style.width = `${overall.pct}%`;
+  const pcSidebarStreak = document.getElementById('pc-sidebar-streak');
+  if (pcSidebarStreak) pcSidebarStreak.textContent = `🔥 ${getStreak()}d streak`;
+  const pcHeaderPct = document.getElementById('pc-header-pct');
+  if (pcHeaderPct) pcHeaderPct.textContent = `${overall.pct}% Done`;
+  const pcHeaderStreak = document.getElementById('pc-header-streak');
+  if (pcHeaderStreak) pcHeaderStreak.textContent = `🔥 ${getStreak()}d`;
+
+  const titles = {
+    chapters: 'Chapters',
+    routine: 'Exam Routine',
+    analytics: 'Analytics',
+    timer: 'Focus Timer',
+    about: 'About Developer'
+  };
+  const pcTitle = document.getElementById('pc-page-title');
+  if (pcTitle) pcTitle.textContent = titles[mainView] || 'Chapters';
 
   document.getElementById('chapters-view').classList.add('hidden');
   document.getElementById('analytics-view').classList.add('hidden');
@@ -422,19 +446,24 @@ function renderRoutine() {
 }
 
 function updateNavStates() {
-  // Mobile bottom nav
+  // Mobile bottom nav (Exact Android style)
   const mobActive = 'flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 transition active:scale-95';
   const mobInactive = 'flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition active:scale-95';
 
-  // PC top nav
-  const pcActive = 'pc-nav-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 transition';
-  const pcInactive = 'pc-nav-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  // PC left sidebar nav
+  const pcActive = 'w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 transition';
+  const pcInactive = 'w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition';
+  const pcActiveSimple = 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 transition';
+  const pcInactiveSimple = 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition';
 
   ['chapters', 'routine', 'analytics', 'timer', 'about'].forEach(v => {
     const mobEl = document.getElementById(`nav-${v}`);
     if (mobEl) mobEl.className = mainView === v ? mobActive : mobInactive;
     const pcEl = document.getElementById(`pc-nav-${v}`);
-    if (pcEl) pcEl.className = mainView === v ? pcActive : pcInactive;
+    if (pcEl) {
+      if (v === 'timer') pcEl.className = mainView === v ? pcActive : pcInactive;
+      else pcEl.className = mainView === v ? pcActiveSimple : pcInactiveSimple;
+    }
   });
 }
 
@@ -687,7 +716,7 @@ function updateTimerDisplay() {
   document.getElementById('timer-display').textContent = formatted;
   document.getElementById('nav-timer-label').textContent = timerRunning ? formatted : 'Timer';
   const pcLbl = document.getElementById('pc-nav-timer-label');
-  if (pcLbl) pcLbl.textContent = timerRunning ? formatted : 'Timer';
+  if (pcLbl) pcLbl.textContent = formatted;
   document.getElementById('timer-active-dot').classList.toggle('hidden', !timerRunning);
 
   const ring = document.getElementById('timer-ring');
@@ -789,12 +818,15 @@ document.addEventListener('DOMContentLoaded', () => {
   renderAll();
   startSubjectAutoScroll();
 
-  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+  const toggleTheme = () => {
     const isDark = document.documentElement.classList.toggle('dark');
     localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
     syncThemeMeta();
     lucide.createIcons();
-  });
+  };
+
+  document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+  document.getElementById('pc-theme-toggle')?.addEventListener('click', toggleTheme);
 
   document.getElementById('search-input')?.addEventListener('input', (e) => {
     searchQuery = e.target.value;
