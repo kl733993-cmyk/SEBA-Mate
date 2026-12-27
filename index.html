@@ -160,6 +160,115 @@
     .app-view-animate {
       animation: appViewIn 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
+  
+
+    /* Professional desktop layout — mobile/Android layout remains unchanged */
+    @media (min-width: 900px) {
+      body { background: #080d1b !important; }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        background:
+          radial-gradient(ellipse at 78% 0%, rgba(79,70,229,.16), transparent 38%),
+          radial-gradient(ellipse at 0% 65%, rgba(14,165,233,.08), transparent 34%);
+      }
+      .android-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        margin-left: 248px;
+        padding: 18px 36px 16px;
+        background: rgba(10,15,30,.88) !important;
+        border-bottom: 1px solid rgba(148,163,184,.13) !important;
+        backdrop-filter: blur(18px);
+      }
+      .android-header > div {
+        max-width: 1440px !important;
+        margin: 0 auto;
+      }
+      .android-header h1 { font-size: 21px !important; letter-spacing: -.04em; }
+      .android-header p { font-size: 12px !important; }
+      .android-content {
+        max-width: 1440px !important;
+        width: calc(100% - 320px);
+        margin: 0 36px 0 284px !important;
+        padding: 30px 0 56px !important;
+      }
+      .android-bottom-bar {
+        inset: 0 auto 0 0 !important;
+        width: 248px;
+        padding: 28px 18px !important;
+        border-top: 0 !important;
+        border-right: 1px solid rgba(148,163,184,.13) !important;
+        background: rgba(12,18,35,.96) !important;
+        backdrop-filter: blur(20px);
+        box-shadow: 14px 0 44px rgba(0,0,0,.14);
+      }
+      .android-bottom-bar > div {
+        max-width: none !important;
+        display: flex !important;
+        flex-direction: column;
+        gap: 9px !important;
+        padding-top: 78px;
+      }
+      .android-bottom-bar button {
+        width: 100%;
+        min-height: 52px;
+        flex-direction: row !important;
+        justify-content: flex-start !important;
+        gap: 14px !important;
+        padding: 0 16px !important;
+        border: 1px solid transparent;
+        border-radius: 14px !important;
+        font-size: 13px;
+        transition: background .2s ease, border-color .2s ease, transform .2s ease;
+      }
+      .android-bottom-bar button:hover {
+        background: rgba(99,102,241,.10);
+        border-color: rgba(129,140,248,.18);
+        transform: translateX(3px);
+      }
+      .android-bottom-bar button span { font-size: 13px !important; font-weight: 650 !important; }
+      .android-bottom-bar button i { width: 19px !important; height: 19px !important; }
+      .android-bottom-bar button.text-indigo-600,
+      .android-bottom-bar button.dark\\:text-indigo-400 {
+        background: linear-gradient(110deg, rgba(99,102,241,.2), rgba(56,189,248,.07));
+        border-color: rgba(129,140,248,.22);
+      }
+      #chapters-view, #analytics-view, #timer-view, #routine-view, #about-view {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+      #subject-tabs-nav { margin-bottom: 22px !important; }
+      #kpi-strip { gap: 16px !important; margin-bottom: 20px !important; }
+      #kpi-strip > * {
+        border-radius: 18px !important;
+        padding: 20px !important;
+        box-shadow: 0 12px 34px rgba(0,0,0,.13);
+      }
+      #search-input { padding-top: 14px !important; padding-bottom: 14px !important; }
+      #filter-pills { margin-bottom: 18px !important; }
+      #section-header { padding: 18px 22px !important; }
+      #topics-list > * { padding-left: 22px !important; padding-right: 22px !important; }
+      #analytics-view, #timer-view, #routine-view, #about-view { padding-top: 8px; }
+      #analytics-view > *, #routine-view > *, #about-view > * {
+        border-radius: 20px !important;
+        box-shadow: 0 14px 40px rgba(0,0,0,.14);
+      }
+      #timer-view { max-width: 760px; }
+      #timer-view > * { border-radius: 24px !important; }
+      #toast-container { left: 260px !important; right: 24px !important; bottom: 24px !important; }
+    }
+    @media (min-width: 900px) and (max-width: 1150px) {
+      .android-content { width: calc(100% - 292px); margin-left: 270px !important; margin-right: 22px !important; }
+      .android-header { margin-left: 230px; padding-left: 24px; padding-right: 24px; }
+      .android-bottom-bar { width: 230px; }
+      .android-bottom-bar button { padding: 0 12px !important; }
+    }
+
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-200 select-none">
