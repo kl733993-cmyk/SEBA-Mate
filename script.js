@@ -12,7 +12,7 @@ const subjects=Array.isArray(raw.subjects)?raw.subjects.filter(x=>x&&typeof x.na
 const tasks=Array.isArray(raw.tasks)?raw.tasks.filter(x=>x&&typeof x.title==='string').map(x=>({id:String(x.id||uid()),title:x.title.slice(0,100),subject:String(x.subject||''),date:/^\d{4}-\d{2}-\d{2}$/.test(x.date)?x.date:dateKey(new Date()),done:!!x.done,created:Number(x.created)||Date.now()})): [];
 const notes=Array.isArray(raw.notes)?raw.notes.filter(x=>x&&typeof x.title==='string').map(x=>({id:String(x.id||uid()),title:x.title.slice(0,100),body:String(x.body||'').slice(0,5000),subject:String(x.subject||''),created:Number(x.created)||Date.now()})): [];
 return {version:4,subjects:subjects.length?subjects:base.subjects,tasks,notes,focusMinutes:Math.max(0,Number(raw.focusMinutes)||0),focusSessions:Math.max(0,Number(raw.focusSessions)||0),theme:raw.theme==='light'?'light':'dark'};}
-let data;try{data=cleanData(JSON.parse(localStorage.getItem(KEY)||'null'));}catch(e){data=fresh();}
+let data;try{const saved=localStorage.getItem(KEY);const legacy=localStorage.getItem('seba_mate_3_data');data=cleanData(JSON.parse(saved||legacy||'null'));if(!saved&&legacy){localStorage.setItem(KEY,JSON.stringify(data));}}catch(e){data=fresh();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){toast('Storage is full. Export a backup and clear space.');}}
 let toastTimer;function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
