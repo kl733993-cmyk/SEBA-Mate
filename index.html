@@ -319,6 +319,18 @@
     .pyq-paper .paper-diagram { margin:9px 0; padding:8px; text-align:center; border:1px solid #cbd5e1; border-radius:8px; background:#f8fafc; overflow:hidden; }
     .pyq-paper .paper-diagram svg { max-width:100%; height:auto; }
 
+    .pyq-paper .paper-diagram { display:flex; justify-content:center; align-items:center; width:100%; margin:14px auto; padding:14px 10px; text-align:center; }
+    .pyq-paper .paper-diagram svg { display:block; margin:0 auto; max-width:min(100%,340px); height:auto; }
+    .pyq-paper .paper-opts { display:flex; flex-direction:column; gap:7px; }
+    .pyq-paper .paper-opt { display:flex; align-items:flex-start; gap:9px; width:100%; padding:9px 11px; line-height:1.5; }
+    .pyq-paper .opt-letter { flex:0 0 23px; width:23px; height:23px; display:inline-flex; align-items:center; justify-content:center; border-radius:7px; background:#e0e7ff; color:#3730a3; font-size:11px; font-weight:900; }
+    .dark .pyq-paper .opt-letter { background:#3730a3; color:#e0e7ff; }
+    .pyq-paper .solution-toggle { margin-top:10px; padding:8px 11px; border-radius:9px; background:#eef2ff; color:#4338ca; font-size:11px; font-weight:800; }
+    .dark .pyq-paper .solution-toggle { background:#312e81; color:#e0e7ff; }
+    .pyq-paper .solution-body { margin-top:8px; padding:11px; border:1px solid #bbf7d0; border-radius:9px; background:#f0fdf4; color:#14532d; font-size:12px; line-height:1.7; }
+    .dark .pyq-paper .solution-body { background:#052e1b; border-color:#166534; color:#dcfce7; }
+
+
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-200 select-none">
@@ -1466,14 +1478,98 @@ Built with passion. Made for students.
       tropism: '<svg viewBox="0 0 240 170" width="240" xmlns="http://www.w3.org/2000/svg"><polygon points="75,155 125,155 135,120 65,120" fill="#d97706" stroke="#78350f" stroke-width="2"/><path d="M100 120C100 85 115 65 155 48" fill="none" stroke="#16a34a" stroke-width="4"/><ellipse cx="148" cy="44" rx="14" ry="7" fill="#22c55e"/><ellipse cx="162" cy="54" rx="12" ry="6" fill="#22c55e"/><circle cx="200" cy="35" r="16" fill="#facc15" stroke="#ca8a04"/><text x="100" y="142" fill="white" font-size="11" text-anchor="middle">Pot</text></svg>',
       resistors: '<svg viewBox="0 0 260 130" width="260" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M20 65H60M60 25V105M60 25H95M60 65H95M60 105H95M165 25H200M165 65H200M165 105H200M200 25V105M200 65H240"/><rect x="95" y="16" width="70" height="18" fill="#dbeafe" stroke="#2563eb"/><rect x="95" y="56" width="70" height="18" fill="#dbeafe" stroke="#2563eb"/><rect x="95" y="96" width="70" height="18" fill="#dbeafe" stroke="#2563eb"/></g><g fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle"><text x="130" y="29">12 Ω</text><text x="130" y="69">12 Ω</text><text x="130" y="109">12 Ω</text></g></svg>'
     };
+
+    const science2026Answers = [
+      "C — Atomic radius decreases from left to right across Period 2; Ne is smallest and Li is largest.",
+      "C — CH₃–CH₂–COOH has three carbon atoms, so its name is propanoic acid.",
+      "B — Concentrated H₂SO₄ removes water from ethanol; dehydration produces ethene.",
+      "B — CO₂ first forms insoluble CaCO₃ (milky), then excess CO₂ forms soluble calcium bicarbonate.",
+      "B — Silver bromide decomposes in light to silver and bromine; this is used in black-and-white photography.",
+      "B — W has atomic number 11 (sodium), the most metallic of the listed elements.",
+      "C — Complete combustion of methane produces carbon dioxide and water.",
+      "D — Atomic number 9 is fluorine: Period 2, Group 17.",
+      "B — The displayed structure is C₂H₆, ethane.",
+      "D — CaO + H₂O → Ca(OH)₂ (slaked lime).",
+      "A — Aluminium reduces MnO₂; X is aluminium oxide, Al₂O₃ (balanced coefficient 2).",
+      "B — Ethane has six C–H bonds and one C–C bond: seven covalent bonds.",
+      "B — The first identified fullerene was C₆₀.",
+      "B — Neutral litmus solution is purple.",
+      "B — Mercury is liquid, iodine has metallic lustre, and gold is highly malleable.",
+      "D — P = I²R; doubling current makes power four times as large.",
+      "A — R₁ has the steepest I-versus-V slope; slope = 1/R, so it has the greatest current for the same voltage.",
+      "A — Manganin has higher resistivity; for equal length and resistance it needs greater cross-sectional area.",
+      "B — Earthing provides a low-resistance path for leakage current and helps prevent electric shock.",
+      "B — Both faulty insulation/manufacturing and absent proper earthing can cause the shock.",
+      "B — By Fleming’s left-hand rule, the magnetic field is vertically upward.",
+      "A — Between C and F a concave mirror forms a real, inverted, enlarged image.",
+      "A — Relaxed ciliary muscles make the eye lens thinner, increasing its focal length.",
+      "D — A convex lens gives a virtual, erect, enlarged image when the object is between the optical centre and focus.",
+      "B — Recycling converts waste material into new products.",
+      "B — The approximate transfer of energy/biomass to the next trophic level is 10%.",
+      "D — Fossil fuels are conventional and non-renewable.",
+      "C — Chipko: Reni; Amrita Devi: Khejrali; Narmada Bachao: Sardar Sarovar Dam.",
+      "D — Insects are biotic, not abiotic, components.",
+      "A — Burning fossil fuels releases harmful gases and pollutants.",
+      "B — Aerobic breakdown of pyruvate occurs in mitochondria.",
+      "No clearly incorrect option is apparent as written: all four statements describe accepted functions/behaviour of stomata. The question may contain a transcription or printing issue; check the original paper.",
+      "D — Pancreatic juice contains enzymes that digest proteins, fats and carbohydrates.",
+      "C — Kidneys filter wastes and excess fluid from blood.",
+      "No listed option matches the correct mapping. Correct mapping: (i)→R, (ii)→Q, (iii)→S, (iv)→P. The options appear misprinted.",
+      "B — Of the given choices, abscisic acid is the expected answer in this question’s context.",
+      "A — Sensory fibre → synapse/CNS → motor fibre → effector.",
+      "C — Hydra is multicellular and reproduces by budding.",
+      "A — P marks the stigma, which receives pollen grains.",
+      "C — Exchange and recombination of genetic material occur in sexual reproduction.",
+      "C — All F₁ offspring are RrYy; round (R) and yellow (Y) are dominant.",
+      "C — Iodine is required to synthesise thyroxine.",
+      "A — Growth towards light is positive phototropism.",
+      "C — Vas deferens belongs to the male reproductive system.",
+      "D — Asexual reproduction involves one parent and no gamete fusion; the provided statement references (iii) and (iv)."
+    ];
+    const science2026SolutionsB = [
+      " (i) 2HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + 2H₂O. (ii) BaCl₂ + H₂SO₄ → BaSO₄ + 2HCl. Atoms of each element are equal on both sides.",
+      "Copper: its oxide can be reduced by carbon because copper is less reactive than carbon. Sodium: it is highly reactive, so it is extracted by electrolysis of molten compounds rather than ordinary chemical reduction. Mercury: cinnabar (HgS) is roasted in air; mercury oxide formed is heated/decomposed to mercury.",
+      "Catenation: carbon atoms bond with one another to form long chains, branches and rings. Tetravalency: each carbon forms four covalent bonds, allowing many stable compounds.",
+      "An element’s period equals the number of occupied shells; its group (for main-group elements) is related to its valence electrons. Metallic reactivity generally increases down a group because outer electrons are lost more easily; across a period it generally decreases. OR: Mendeleev arranged elements mainly by increasing atomic mass and grouped elements with similar properties. Achievements: he left gaps for undiscovered elements and predicted their properties; he corrected some atomic masses/placements.",
+      "In CH₃Cl, carbon shares one pair of electrons with each of three hydrogen atoms and one chlorine atom. These shared pairs form four single covalent bonds; carbon completes its octet and H/Cl attain stable outer shells.",
+      "Metals above hydrogen in the reactivity series, e.g. magnesium and zinc, displace hydrogen from dilute acids. Copper and silver do not. Non-metals generally form acidic oxides (some are neutral). OR: Lemon/tamarind contain acids that dissolve the basic copper carbonate/oxide layer. Copper is less reactive and does not react with hot water, whereas iron/steel can corrode or react under suitable conditions.",
+      "In series, R = 100 + 200 + 300 = 600 Ω. I = V/R = 12/600 = 0.02 A. The same current, 0.02 A, flows through every series resistor; total current is 0.02 A.",
+      "Maximum safe power = VI = 220 × 5 = 1100 W. Number of 100 W bulbs = 1100/100 = 11 bulbs. OR: the three 12 Ω resistors are in parallel in the supplied diagram: 1/R = 1/12 + 1/12 + 1/12 = 3/12, so equivalent resistance R = 4 Ω.",
+      "Using 1/f = 1/v − 1/u for a lens: f = +10 cm and v = +20 cm. 1/10 = 1/20 − 1/u, so u = −20 cm. Object distance = 20 cm in front of the lens. OR: for the concave mirror f = −10 cm. Initially u = −15 cm gives v = −30 cm and magnification m = −v/u = −2. Moving the object 5 cm closer puts it at the focus (u = −10 cm); the reflected rays become parallel and the image is at infinity, so magnification has no finite value.",
+      "Advanced sunrise and delayed sunset occur due to atmospheric refraction. The atmosphere bends sunlight, making the Sun appear slightly above its actual position when it is just below the horizon.",
+      "Coal and petroleum are exhaustible sources. They take millions of years to form and are consumed much faster than they are naturally replaced, so their reserves are limited.",
+      "(i) Large dams can displace people and submerge forests/farmland; they also disturb river ecosystems and create rehabilitation problems. (ii) Fossil fuels are limited and their burning causes air pollution and global warming, so conserving them protects resources and the environment.",
+      "Binary fission: one parent cell divides into two daughter cells. Multiple fission: the nucleus divides repeatedly first, then the cytoplasm separates to form many daughter cells. OR: In Amoeba, the nucleus divides repeatedly and the cytoplasm divides around each nucleus, producing several daughter amoebae; draw and label parent Amoeba, dividing nucleus and daughter cells.",
+      "Blood flow: body → venae cavae → right atrium → right ventricle → pulmonary artery → lungs → pulmonary veins → left atrium → left ventricle → aorta → body. The septum prevents mixing of oxygenated and deoxygenated blood. OR: urine forms in nephrons by ultrafiltration in the glomerulus, selective reabsorption of useful substances and water, and tubular secretion; the remaining fluid is urine.",
+      "Plant hormones are chemical substances that coordinate growth and responses. Auxin and gibberellin promote growth. OR: insulin helps body cells take up glucose and lowers blood glucose; diabetic patients may not produce enough insulin, so injections help control blood sugar.",
+      "Draw and label: gall bladder (stores bile), pancreas (secretes hormones and digestive enzymes), liver (largest gland), and mouth/oral cavity (starch digestion begins with salivary amylase).",
+      "An endocrine gland is ductless and releases hormones directly into the blood. Exocrine glands release secretions through ducts; endocrine secretions are hormones, while exocrine secretions include enzymes, sweat or saliva.",
+      "Variation creates differences among individuals; when the environment changes, some individuals may possess traits that help them survive and reproduce, benefiting the species over generations. A particular individual does not need variation to survive. OR: Evolution is gradual heritable change in populations over generations. Homologous organs have the same basic structure/origin but different functions, indicating common ancestry; analogous organs perform similar functions but have different structures/origins, showing adaptation rather than close ancestry."
+    ];
+
     function renderScience2026Paper() {
       const root = document.getElementById('pyq-paper-content');
-      const sectionA = science2026A.map((q,i) => `<article class="paper-q"><div class="paper-meta"><span>Q${i+1}</span><span>1 Mark</span></div><div class="paper-stem">${q[0]}</div>${q[2] ? `<div class="paper-diagram">${scienceSvg[q[2]]}</div>` : ''}<div class="paper-opts">${q[1].map(o=>`<div class="paper-opt">${o}</div>`).join('')}</div></article>`).join('');
-      const sectionB = science2026B.map((q,i) => `<article class="paper-q"><div class="paper-meta"><span>Q${i+46}</span><span>${q[1]}</span></div><div class="paper-stem">${q[0]}</div>${q[2] ? `<div class="paper-or"><strong>OR</strong> — ${q[2]}${q[3] ? `<div class="paper-diagram">${scienceSvg[q[3]]}</div>` : ''}</div>` : ''}</article>`).join('');
-      root.innerHTML = `<div class="pyq-paper space-y-3"><button onclick="closeScience2026Paper()" class="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-300"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to papers</button><header class="paper-head"><p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">SEBA / ASSEB • User-provided paper</p><h2 class="text-base font-extrabold mt-1">2026 General Science — Final Examination</h2><p class="text-xs mt-2">Subject Code: C3 (B26-GS) | Full Marks: 90 | Pass Marks: 27 | Time: 3 Hours | English Version</p></header><div class="paper-section">Section - A: Multiple Choice Questions (Q1–Q45, 1 Mark Each)</div>${sectionA}<div class="paper-section">Section - B: Descriptive Questions (Q46–Q63)</div>${sectionB}<p class="text-[10px] text-slate-500 dark:text-slate-400">Source: HTML supplied by the user. Question wording and options are displayed as provided.</p></div>`;
+      const sectionA = science2026A.map((q,i) => {
+        const opts = q[1].map(o => {
+          const m = o.match(/^\(([a-d])\)\s*(.*)$/i);
+          return m ? `<div class="paper-opt"><span class="opt-letter">${m[1].toUpperCase()}</span><span>${m[2]}</span></div>` : `<div class="paper-opt">${o}</div>`;
+        }).join('');
+        return `<article class="paper-q"><div class="paper-meta"><span>Q${i+1}</span><span>1 Mark</span></div><div class="paper-stem">${q[0]}</div>${q[2] ? `<div class="paper-diagram">${scienceSvg[q[2]]}</div>` : ''}<div class="paper-opts">${opts}</div><button class="solution-toggle" onclick="togglePyqSolution('mcq-${i}')">Show answer & explanation</button><div id="solution-mcq-${i}" class="solution-body hidden"><strong>Correct answer:</strong> ${science2026Answers[i]}</div></article>`;
+      }).join('');
+      const sectionB = science2026B.map((q,i) => {
+        const mainSol = `<button class="solution-toggle" onclick="togglePyqSolution('des-${i}')">Show solution</button><div id="solution-des-${i}" class="solution-body hidden">${science2026SolutionsB[i]}</div>`;
+        const orSol = q[2] ? `<div class="paper-or"><strong>OR</strong> — ${q[2]}${q[3] ? `<div class="paper-diagram">${scienceSvg[q[3]]}</div>` : ''}<button class="solution-toggle" onclick="togglePyqSolution('or-${i}')">Show OR solution</button><div id="solution-or-${i}" class="solution-body hidden">${science2026SolutionsB[i]}</div></div>` : '';
+        return `<article class="paper-q"><div class="paper-meta"><span>Q${i+46}</span><span>${q[1]}</span></div><div class="paper-stem">${q[0]}</div>${mainSol}${orSol}</article>`;
+      }).join('');
+      root.innerHTML = `<div class="pyq-paper space-y-3"><button onclick="closeScience2026Paper()" class="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-300"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to papers</button><header class="paper-head"><p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">SEBA / ASSEB • User-provided paper</p><h2 class="text-base font-extrabold mt-1">2026 General Science — Final Examination</h2><p class="text-xs mt-2">Subject Code: C3 (B26-GS) | Full Marks: 90 | Pass Marks: 27 | Time: 3 Hours | English Version</p></header><div class="paper-section">Section - A: Multiple Choice Questions (Q1–Q45, 1 Mark Each)</div>${sectionA}<div class="paper-section">Section - B: Descriptive Questions (Q46–Q63)</div>${sectionB}<p class="text-[10px] text-slate-500 dark:text-slate-400">Source: HTML supplied by the user. Explanations are study solutions; questions/options are reproduced as provided. Q32 and Q35 appear to have possible source-paper/option errors and are flagged in their explanations.</p></div>`;
       document.getElementById('pyq-paper-list').classList.add('hidden');
       root.classList.remove('hidden');
       lucide.createIcons();
+    }
+    function togglePyqSolution(id) {
+      const panel = document.getElementById('solution-' + id);
+      if (!panel) return;
+      panel.classList.toggle('hidden');
     }
     function openScience2026Paper() { renderScience2026Paper(); }
     function closeScience2026Paper() {
