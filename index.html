@@ -129,13 +129,6 @@
       animation: softGlow 2.4s ease-in-out infinite;
     }
 
-    /* Timer ring smooth transition */
-    .timer-ring-circle {
-      transition: stroke-dashoffset 0.9s linear;
-      transform: rotate(-90deg);
-      transform-origin: 50% 50%;
-    }
-
     /* Android Bottom Sheet Slide-Up & Backdrop Fade Animations */
     @keyframes sheetSlideUp {
       from { transform: translateY(100%); opacity: 0.7; }
@@ -354,11 +347,6 @@
 
     <!-- VIEW 1: Chapters (All or Single Subject) -->
     <div id="chapters-view" class="animate-fade-up">
-      <button onclick="navigateMain('pyqs')" class="w-full mb-3 p-4 rounded-2xl text-left bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/15 press-pop flex items-center gap-3">
-        <span class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center"><i data-lucide="file-text" class="w-6 h-6"></i></span>
-        <span class="flex-1"><span class="block text-sm font-extrabold">Previous Year Questions</span><span class="block text-[11px] text-indigo-100 mt-0.5">Explore papers by subject and year</span></span>
-        <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
-      </button>
       <!-- Horizontal Subject Tabs (Auto-scrolls gently left <-> right) -->
       <nav id="subject-tabs-nav" class="subject-marquee-wrap mb-3 -mx-1 px-2 no-scrollbar">
         <div id="subject-tabs" class="flex items-center gap-1.5 min-w-max py-1"></div>
@@ -523,7 +511,7 @@
 
   <!-- Fixed Bottom App Navigation Bar (Sits safely above Android 3-Button / Gesture Bar) -->
   <nav class="android-bottom-bar fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 pt-2">
-    <div class="max-w-lg mx-auto grid grid-cols-4 gap-1">
+    <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
       <button id="nav-chapters" onclick="navigateMain('chapters')" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-indigo-600 dark:text-indigo-400 transition active:scale-95">
         <i data-lucide="book-open-check" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold">Chapters</span>
@@ -535,6 +523,10 @@
       <button id="nav-analytics" onclick="navigateMain('analytics')" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition active:scale-95">
         <i data-lucide="pie-chart" class="w-5 h-5"></i>
         <span class="text-[10px] font-semibold">Analytics</span>
+      </button>
+      <button id="nav-pyqs" onclick="navigateMain('pyqs')" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition active:scale-95">
+        <i data-lucide="file-text" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">PYQs</span>
       </button>
       <button id="nav-about" onclick="navigateMain('about')" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition active:scale-95">
         <i data-lucide="user-circle-2" class="w-5 h-5"></i>
@@ -986,11 +978,6 @@ Built with passion. Made for students.
         void el.offsetWidth;
         el.classList.add('app-view-animate');
         renderAnalytics();
-      } else if (mainView === 'timer') {
-        const el = document.getElementById('timer-view');
-        el.classList.remove('hidden', 'app-view-animate');
-        void el.offsetWidth;
-        el.classList.add('app-view-animate');
       } else if (mainView === 'pyqs') {
         const el = document.getElementById('pyqs-view');
         el.classList.remove('hidden', 'app-view-animate');
@@ -1073,6 +1060,7 @@ Built with passion. Made for students.
       document.getElementById('nav-chapters').className = mainView === 'chapters' ? activeCls : inactiveCls;
       document.getElementById('nav-routine').className = mainView === 'routine' ? activeCls : inactiveCls;
       document.getElementById('nav-analytics').className = mainView === 'analytics' ? activeCls : inactiveCls;
+      document.getElementById('nav-pyqs').className = mainView === 'pyqs' ? activeCls : inactiveCls;
       document.getElementById('nav-about').className = mainView === 'about' ? activeCls : inactiveCls;
     }
 
